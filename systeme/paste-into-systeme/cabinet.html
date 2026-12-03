@@ -1,0 +1,790 @@
+<!-- WWJ AI Library · Cabinet of Skills (/cabinet) · paste into ONE systeme.io Raw HTML block · built 2026-12-03 -->
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+
+/* systeme.io page reset */
+html,body{margin:0}
+
+/* WWJ shared header + mega-menu. Matches the live site header (workwithjocel.com/services). Scoped to .wwjh */
+.wwjh{--h-ink:#F0EFEA;--h-brass:#C49F6D;--h-currant:#912930;--h-indigo:#233E65;--h-bg:rgba(18,32,58,.97);position:relative;z-index:50;background:#12203A;font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;border-bottom:1px solid rgba(196,159,109,.22);text-align:left}
+/* Pinned only on the published site (site.js adds .is-live). In the systeme.io editor the header stays in the page flow, so it never covers the editor toolbar. */
+.wwjh.is-live{position:fixed;top:0;left:0;right:0;z-index:999}
+.wwjh-spacer{display:none;height:67px}
+.wwjh.is-live+.wwjh-spacer{display:block}
+:where(.wwjh) *{box-sizing:border-box}
+:where(.wwjh) a{text-decoration:none;color:inherit}
+.wwjh-inner{max-width:1180px;margin:0 auto;padding:14px 30px;display:flex;align-items:center;gap:22px;position:relative}
+.wwjh-dd--mega{position:static!important}
+.wwjh-mega{top:100%!important}
+.wwjh-brand{display:flex;align-items:center;gap:11px;font-family:"DM Serif Display",Georgia,serif;color:var(--h-ink);font-size:20px;letter-spacing:.01em;line-height:1;flex:none}
+.wwjh-brand img{width:38px;height:38px;border-radius:10px;object-fit:cover;display:block;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.wwjh-wm{display:flex;align-items:center;gap:8px}
+.wwjh-wm b{width:5px;height:5px;border-radius:50%;background:var(--h-brass)}
+.wwjh-nav{margin-left:auto;display:flex;align-items:center;gap:26px}
+.wwjh-link,.wwjh-trigger{font:500 13.5px/1 Inter,-apple-system,"Segoe UI",Arial,sans-serif;color:rgba(240,239,234,.9);background:none;border:0;padding:8px 0;cursor:pointer;position:relative;display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.wwjh-link:after,.wwjh-trigger:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:1.5px;background:var(--h-brass);transition:right .3s}
+.wwjh-link:hover,.wwjh-trigger:hover,.wwjh-trigger[aria-expanded="true"],.wwjh-link.is-active{color:#fff}
+.wwjh-link:hover:after,.wwjh-trigger:hover:after,.wwjh-trigger[aria-expanded="true"]:after,.wwjh-link.is-active:after{right:0}
+.wwjh-trigger svg{width:10px;height:10px;transition:transform .25s}
+.wwjh-trigger[aria-expanded="true"] svg{transform:rotate(180deg)}
+.wwjh-trigger:focus-visible,.wwjh-link:focus-visible,.wwjh-cta:focus-visible,.wwjh-burger:focus-visible,.wwjh-panel a:focus-visible{outline:2px solid var(--h-brass);outline-offset:3px}
+.wwjh-cta{background:var(--h-currant);color:#fff!important;padding:10px 18px;border-radius:10px;font:600 13.5px/1 Inter,-apple-system,"Segoe UI",Arial,sans-serif;display:inline-flex;align-items:center;gap:8px;transition:.25s;white-space:nowrap}
+.wwjh-cta:hover{background:#7a2129;transform:translateY(-1px)}
+.wwjh-dd{position:relative}
+.wwjh-panel{position:absolute;top:calc(100% + 14px);background:var(--h-bg);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid rgba(196,159,109,.32);border-radius:14px;box-shadow:0 26px 60px -20px rgba(0,0,0,.6);padding:22px;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.2s;color:var(--h-ink)}
+.wwjh-dd.is-open .wwjh-panel{opacity:1;visibility:visible;transform:none}
+.wwjh-mega{left:50%;width:min(980px,calc(100vw - 40px));transform:translate(-50%,-6px)}
+.wwjh-dd.is-open .wwjh-mega{transform:translate(-50%,0)}
+.wwjh-proof{right:0;width:330px}
+.wwjh-cols{display:grid;grid-template-columns:repeat(5,1fr);gap:18px}
+.wwjh-col h4{margin:0 0 4px;font:600 10.5px/1.3 Inter,Arial,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:var(--h-brass)}
+.wwjh-col small{display:block;font-size:11px;color:rgba(240,239,234,.5);margin-bottom:10px}
+.wwjh-col a,.wwjh-proof a{display:block;padding:8px 10px;margin:0 -10px;border-radius:8px;font-size:13.5px;color:rgba(240,239,234,.9);line-height:1.35;transition:.18s}
+.wwjh-col a span,.wwjh-proof a span{display:block;font-size:11.5px;color:rgba(240,239,234,.5);margin-top:3px}
+.wwjh-col a:hover,.wwjh-proof a:hover,.wwjh-col a.is-active{background:rgba(196,159,109,.12);color:#fff}
+.wwjh-col a.is-active{box-shadow:inset 2px 0 0 var(--h-brass)}
+.wwjh-foot{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:center;border-top:1px solid rgba(196,159,109,.18);margin-top:18px;padding-top:16px;font-size:13px}
+.wwjh-foot a{color:var(--h-brass);font-weight:600}
+.wwjh-foot a:hover{color:#fff}
+.wwjh-foot .wwjh-note{color:rgba(240,239,234,.55);font-size:12px}
+.wwjh-burger{display:none;margin-left:auto;background:none;border:1px solid rgba(196,159,109,.35);border-radius:9px;width:42px;height:38px;cursor:pointer;flex-direction:column;justify-content:center;align-items:center;gap:4px}
+.wwjh-burger span{display:block;width:18px;height:1.5px;background:var(--h-ink);transition:.25s}
+.wwjh-burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5.5px) rotate(45deg)}
+.wwjh-burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.wwjh-burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5.5px) rotate(-45deg)}
+.wwjh-mobile{display:none}
+@media(max-width:960px){
+ .wwjh-inner{padding:12px 16px}
+ .wwjh-spacer{height:63px}
+ .wwjh-nav{display:none}
+ .wwjh-burger{display:flex}
+ .wwjh-brand{font-size:18px}
+ .wwjh-mobile{display:block;max-height:0;overflow:hidden;transition:max-height .35s ease;background:#12203A}
+ .wwjh-mobile.is-open{max-height:calc(100vh - 62px);overflow-y:auto;border-top:1px solid rgba(196,159,109,.22)}
+ .wwjh-m-inner{padding:10px 16px 22px}
+ .wwjh-acc{border-bottom:1px solid rgba(196,159,109,.14)}
+ .wwjh-acc>button{width:100%;display:flex;justify-content:space-between;align-items:center;background:none;border:0;color:var(--h-ink);font:600 15px/1.2 Inter,Arial,sans-serif;padding:15px 0;cursor:pointer;text-align:left}
+ .wwjh-acc>button small{display:block;font:500 11px/1.4 Inter,Arial,sans-serif;color:rgba(240,239,234,.5);margin-top:3px}
+ .wwjh-acc>button svg{width:12px;height:12px;flex:none;transition:transform .25s;color:var(--h-brass)}
+ .wwjh-acc>button[aria-expanded="true"] svg{transform:rotate(180deg)}
+ .wwjh-acc-body{display:none;padding:0 0 12px 12px;border-left:1.5px solid rgba(196,159,109,.4);margin-left:4px}
+ .wwjh-acc.is-open .wwjh-acc-body{display:block}
+ .wwjh-acc-body a{display:block;padding:9px 0 9px 6px;font-size:14px;color:rgba(240,239,234,.88)}
+ .wwjh-acc-body a.is-active{color:var(--h-brass)}
+ .wwjh-m-link{display:block;padding:15px 0;border-bottom:1px solid rgba(196,159,109,.14);color:var(--h-ink);font:600 15px/1.2 Inter,Arial,sans-serif}
+ .wwjh-mobile .wwjh-cta{margin-top:18px;width:100%;justify-content:center;padding:14px}
+}
+@media(prefers-reduced-motion:reduce){.wwjh *,.wwjh *:after{transition:none!important}}
+
+.wwjf{--h-ink:#F0EFEA;--h-brass:#C49F6D;--h-currant:#912930;--h-indigo:#233E65;background:#0f1c33;color:rgba(240,239,234,.8);font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;padding:56px 0 26px;border-top:3px solid #C49F6D}
+:where(.wwjf) *{box-sizing:border-box}
+:where(.wwjf) a{text-decoration:none;color:inherit}
+.wwjf-inner{max-width:1180px;margin:0 auto;padding:0 30px;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:34px}
+.wwjf-brand p{font-size:13.5px;color:rgba(240,239,234,.55);max-width:30ch;margin:14px 0 18px;line-height:1.6}
+.wwjf-col h4{font:600 11px/1.3 Inter,Arial,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#d9bd93;margin:0 0 16px}
+.wwjf-col a{display:block;font-size:13.5px;color:rgba(240,239,234,.8);margin-bottom:9px;transition:.2s}
+.wwjf-col a:hover{color:#fff;padding-left:4px}
+.wwjf-bot{max-width:1180px;margin:40px auto 0;padding:22px 30px 0;border-top:1px solid rgba(196,159,109,.16);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;font-size:11.5px;letter-spacing:.03em;color:rgba(240,239,234,.5)}
+.wwjf-bot a:hover{color:#fff}
+@media(max-width:860px){.wwjf-inner{grid-template-columns:1fr 1fr;padding:0 16px}.wwjf-brand{grid-column:1/-1}.wwjf-bot{padding:22px 16px 0}}
+@media(max-width:480px){.wwjf-inner{grid-template-columns:1fr}}
+
+/* AI Library (wiki, cabinet, use-cases). Scoped to .wwjlib. Same tokens as the live WWJ pages. */
+.wwjlib{--indigo:#233E65;--deep:#142B4A;--currant:#912930;--brass:#C49F6D;--brass-ink:#8A6A3F;--linen:#DDD1BC;--plaster:#F0EFEA;--ink:#1d2b3d;--muted:#5f6d80;--line:rgba(35,62,101,.14);--tint:#f7f1e7;--itint:#e9eef5;font-family:Inter,-apple-system,"Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--plaster);line-height:1.6;width:100%;overflow-x:hidden;text-align:left;font-size:15px}
+:where(.wwjlib) *{box-sizing:border-box}
+:where(.wwjlib) a{color:inherit}
+.wwjlib .wrap{width:min(1160px,calc(100% - 32px));margin:0 auto}
+.wwjlib h1,.wwjlib h2,.wwjlib h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;line-height:1.08;margin:0;color:var(--indigo);letter-spacing:-.02em}
+.wwjlib p{margin:0}
+.wwjlib .kicker{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--brass-ink);margin-bottom:10px}
+.wwjlib .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:12px 19px;border-radius:8px;text-decoration:none;font-weight:700;font-size:13px;letter-spacing:.02em;transition:.2s;border:1px solid transparent;cursor:pointer;font-family:inherit;line-height:1.2}
+.wwjlib .btn-cta{background:var(--currant);color:#fff}
+.wwjlib .btn-cta:hover{background:#76232a;transform:translateY(-2px)}
+.wwjlib .btn-ghost{border-color:rgba(255,255,255,.5);color:#fff;background:none}
+.wwjlib .btn-ghost:hover{background:rgba(255,255,255,.1)}
+.wwjlib .btn-ind{background:var(--indigo);color:#fff}
+.wwjlib .btn-ind:hover{background:var(--deep)}
+.wwjlib .btn-line{background:#fff;border-color:var(--line);color:var(--indigo)}
+.wwjlib .btn-line:hover{border-color:var(--brass);background:var(--tint)}
+.wwjlib .btn-sm{padding:8px 13px;font-size:12.5px}
+.wwjlib :focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+.wwjlib [id]{scroll-margin-top:96px}
+
+/* hero (same as the live service-map hero) */
+.lib-hero{position:relative;overflow:hidden;padding:72px 0 60px;color:#fff;background:radial-gradient(ellipse at 82% 30%,rgba(196,159,109,.18),transparent 36%),linear-gradient(125deg,#142B4A 0%,#233E65 62%,#1b3557 100%);border-bottom:3px solid var(--brass)}
+.lib-hero:before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:42px 42px;mask-image:linear-gradient(90deg,transparent,#000 50%,#000);-webkit-mask-image:linear-gradient(90deg,transparent,#000 50%,#000)}
+.lib-hero .wrap{position:relative}
+.lib-hero .kicker{color:var(--brass)}
+.lib-hero h1{color:#fff;font-size:clamp(40px,5.6vw,66px);max-width:780px;margin-bottom:16px}
+.lib-hero h1 em{color:#e5d0ae}
+.lib-hero p{font-size:17px;color:#dce4ed;max-width:640px;margin-bottom:22px}
+.lib-stats{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:24px}
+.lib-stats span{font-size:12px;font-weight:600;color:#e5d0ae;border:1px solid rgba(196,159,109,.5);border-radius:30px;padding:5px 12px;font-variant-numeric:tabular-nums}
+.lib-actions{display:flex;flex-wrap:wrap;gap:12px}
+
+/* toolbar */
+.lib-tools{padding:28px 0 6px}
+.lib-tools .wrap{display:grid;gap:12px}
+.lib-search{position:relative;display:block;max-width:520px}
+.lib-search input{width:100%;font:500 14.5px/1.2 Inter,Arial,sans-serif;color:var(--ink);background:#fff;border:1px solid var(--line);border-radius:30px;padding:13px 18px 13px 44px;outline:none}
+.lib-search input:focus{border-color:var(--brass);box-shadow:0 0 0 3px rgba(196,159,109,.2)}
+.lib-search svg{position:absolute;left:17px;top:50%;transform:translateY(-50%);width:16px;height:16px;stroke:var(--muted);fill:none;stroke-width:2}
+.lib-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.lib-row-label{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:800;color:var(--brass-ink);margin-right:4px}
+.chip{font:600 13px/1.2 Inter,Arial,sans-serif;color:var(--indigo);background:#fff;border:1px solid var(--line);border-radius:30px;padding:9px 15px;cursor:pointer;transition:.18s}
+.chip:hover{border-color:var(--brass);background:var(--tint)}
+.chip[aria-pressed="true"]{background:var(--indigo);border-color:var(--indigo);color:#fff}
+.lib-count{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+
+/* sections */
+.lib-main{padding:18px 0 72px}
+.lib-main .wrap{display:grid;gap:54px}
+.lib-sec{display:grid;gap:18px;min-width:0}
+.lib-sec-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 14px;padding-bottom:12px;border-bottom:1px solid var(--line)}
+.lib-sec-head h2{font-size:clamp(28px,3.2vw,38px)}
+.lib-sec-head p{font-size:13px;color:var(--muted)}
+.lib-sub{font-size:10.5px;letter-spacing:.17em;text-transform:uppercase;font-weight:800;color:var(--brass-ink);margin-top:6px}
+.lib-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:16px}
+.lib-empty{padding:40px 0;text-align:center;color:var(--muted)}
+
+/* wiki term */
+.term{background:#fff;border:1px solid var(--line);border-radius:12px;padding:20px 22px;display:grid;gap:9px;align-content:start;min-width:0;transition:.2s}
+.term:hover{border-color:rgba(196,159,109,.6)}
+.term:target{border-color:var(--brass);box-shadow:0 0 0 3px rgba(196,159,109,.22)}
+.term h3{font-size:24px}
+.term .def{color:var(--ink);font-size:15px}
+.term .ex{font-size:13.5px;color:var(--muted);border-left:2px solid var(--brass);padding-left:11px}
+.term .ex b{font-weight:600;color:var(--indigo)}
+.rel{display:flex;flex-wrap:wrap;gap:6px}
+.rel a{font-size:12px;font-weight:600;text-decoration:none;color:var(--indigo);border:1px solid var(--line);border-radius:30px;padding:4px 11px;background:#fff}
+.rel a:hover{border-color:var(--brass);background:var(--tint)}
+.rel a[data-def]{cursor:help}
+
+/* agent card */
+.agent{background:#fff;border:1px solid var(--line);border-top:3px solid var(--indigo);border-radius:14px;padding:22px;display:grid;gap:15px;align-content:start;min-width:0;box-shadow:0 14px 40px rgba(20,43,74,.05)}
+.agent[data-dept="operations"]{border-top-color:var(--brass)}
+.agent.sug{border-style:dashed;border-top-style:solid;background:transparent;box-shadow:none}
+.agent:target{box-shadow:0 0 0 3px rgba(196,159,109,.3)}
+.agent-head{display:grid;gap:6px}
+.agent-head h3{font-size:26px}
+.agent-job{font-size:14px;color:var(--muted)}
+.badges{display:flex;flex-wrap:wrap;gap:6px}
+.badge{font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;padding:4px 9px;border-radius:20px}
+.badge.mkt{background:var(--itint);color:var(--indigo)}
+.badge.ops{background:var(--tint);color:var(--brass-ink)}
+.badge.sug{border:1px dashed var(--line);color:var(--muted)}
+.badge.ind{border:1px solid rgba(196,159,109,.55);color:var(--brass-ink)}
+.agent h4,.case h4{margin:0 0 6px;font-size:10.5px;font-weight:800;letter-spacing:.15em;text-transform:uppercase;color:var(--brass-ink)}
+.agent ul{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.agent ul li{position:relative;padding-left:17px;font-size:14px}
+.agent ul li:before{content:"";position:absolute;left:3px;top:.62em;width:6px;height:6px;border-radius:50%;background:var(--indigo)}
+.agent[data-dept="operations"] ul li:before{background:var(--brass)}
+.io{display:grid;grid-template-columns:1fr auto 1fr;gap:10px}
+.io>div{background:var(--plaster);border-radius:9px;padding:11px 13px;min-width:0}
+.io p{font-size:13px}
+.io .arr{align-self:center;color:var(--brass-ink);font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:6px}
+.tools span{font-size:12px;border:1px solid var(--line);border-radius:30px;padding:3px 11px}
+.agent-ex{font-size:13.5px;border-left:2px solid var(--brass);padding-left:11px}
+.agent-ex b{font-weight:600;color:var(--indigo)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-top:1px solid var(--line);padding-top:14px}
+.copied{font-size:12px;color:var(--brass-ink);font-weight:600}
+
+/* industry version */
+.variant{grid-column:1/-1;background:linear-gradient(135deg,#142B4A,#233E65);color:#fff;border-top:3px solid var(--brass);border-radius:14px;padding:26px;display:grid;gap:14px}
+.variant h3{color:#fff;font-size:30px}
+.variant .badge.ind{color:#e5d0ae;border-color:rgba(196,159,109,.5)}
+.variant .lib-sub{color:var(--brass)}
+.variant-cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px}
+.variant ul{list-style:none;margin:0;padding:0;display:grid;gap:6px}
+.variant li{font-size:14px;color:#dce4ed;padding-left:18px;position:relative}
+.variant li:before{content:"→";position:absolute;left:0;color:var(--brass)}
+.variant .out{font-size:15px;color:#fff;border-top:1px solid rgba(255,255,255,.14);padding-top:14px}
+
+/* use case */
+.case{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;display:grid;gap:14px;align-content:start;min-width:0}
+.case:target{box-shadow:0 0 0 3px rgba(196,159,109,.3)}
+.case h3{font-size:25px}
+.case .scn{font-size:15px}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ba>div{border-radius:9px;padding:11px 13px;font-size:13.5px;min-width:0}
+.ba .bef{background:var(--plaster);color:#4a5566}
+.ba .aft{background:var(--itint);color:var(--deep)}
+.case[data-dept="operations"] .ba .aft{background:var(--tint);color:#4d3b22}
+.benefit{display:flex;gap:11px;font-size:14.5px;color:var(--indigo);font-weight:600}
+.benefit:before{content:"";flex:none;width:3px;border-radius:2px;background:var(--brass)}
+@media(max-width:520px){.lib-hero{padding:48px 0}.ba,.io{grid-template-columns:1fr}.io .arr{justify-self:center;transform:rotate(90deg)}.lib-actions .btn{width:100%}.lib-grid{grid-template-columns:1fr}}
+
+/* closing band (same as the live map-cta) */
+.lib-cta{padding:62px 0;color:#fff;background:radial-gradient(ellipse at 80% 20%,rgba(196,159,109,.18),transparent 35%),linear-gradient(120deg,#142B4A,#233E65);border-top:3px solid var(--brass)}
+.lib-cta .kicker{color:var(--brass)}
+.lib-cta h2{color:#fff;font-size:clamp(30px,4vw,46px);max-width:760px;margin-bottom:14px}
+.lib-cta p{color:#dce4ed;max-width:640px;margin:0 0 24px}
+
+/* tooltip */
+.lib-tip{position:fixed;z-index:1200;max-width:290px;background:#12203A;color:#F0EFEA;font:400 13px/1.5 Inter,Arial,sans-serif;padding:11px 13px;border-radius:10px;border:1px solid rgba(196,159,109,.35);box-shadow:0 18px 40px -12px rgba(0,0,0,.5);pointer-events:none;text-align:left}
+.lib-tip b{display:block;color:#e5d0ae;font-weight:600;margin-bottom:2px}
+
+/* password gate */
+.lib-gate{position:fixed;inset:0;z-index:1100;display:grid;place-items:center;padding:24px 16px;background:radial-gradient(ellipse at 82% 30%,rgba(196,159,109,.18),transparent 40%),linear-gradient(125deg,#142B4A 0%,#233E65 62%,#1b3557 100%)}
+.lib-gate form{width:100%;max-width:380px;display:grid;gap:14px;text-align:center}
+.lib-gate .kicker{color:var(--brass);margin:0}
+.lib-gate h2{color:#fff;font-size:40px}
+.lib-gate p{color:#dce4ed;font-size:14px}
+.lib-gate input{font:500 15px/1.2 Inter,Arial,sans-serif;padding:13px 16px;border-radius:9px;border:1px solid rgba(196,159,109,.45);background:rgba(255,255,255,.08);color:#fff;text-align:center;outline:none}
+.lib-gate input::placeholder{color:rgba(240,239,234,.5)}
+.lib-gate input:focus{border-color:var(--brass)}
+.lib-gate button{font:700 14px/1.2 Inter,Arial,sans-serif;padding:13px;border-radius:9px;border:0;background:#F0EFEA;color:var(--indigo);cursor:pointer}
+.lib-gate button:hover{background:#fff}
+.lib-gate .err{color:#f3b9b0;font-size:13px;min-height:1.2em}
+.lib-gate a{color:#e5d0ae;font-size:13px}
+.wwjlib.locked .lib-page{display:none}
+@media(prefers-reduced-motion:reduce){.wwjlib *{transition:none!important;animation:none!important}}
+
+</style>
+
+<div class="wwjlib" data-wwj-page="cabinet">
+<header class="wwjh" data-wwj-header>
+ <div class="wwjh-inner">
+  <a class="wwjh-brand" href="https://www.workwithjocel.com" aria-label="Work with Jocel home" data-wwj-menu="header_logo"><img src="data:image/png;base64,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" alt="WWJ logo" width="38" height="38"><span class="wwjh-wm">Work<b></b>with<b></b>Jocel</span></a>
+  <nav class="wwjh-nav" aria-label="Main">
+   <div class="wwjh-dd wwjh-dd--mega"><button type="button" class="wwjh-trigger" aria-expanded="false" aria-controls="wwjh-mega">Services <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="wwjh-panel wwjh-mega" id="wwjh-mega"><div class="wwjh-cols"><div class="wwjh-col"><h4>Quick wins</h4><small>5-day builds</small><a href="https://www.workwithjocel.com/lead-capture-widget" data-wwj-menu="header_mega" data-wwj-target-service="lead-capture-widget">Lead Capture Widget<span>$899 one-time · $150/mo management</span></a><a href="https://www.workwithjocel.com/rss-to-social-automation" data-wwj-menu="header_mega" data-wwj-target-service="rss-to-social-automation">RSS-to-Social Automation<span>$1,099 one-time · $200/mo management (optional)</span></a><a href="https://www.workwithjocel.com/local-content-calendar" data-wwj-menu="header_mega" data-wwj-target-service="local-content-calendar">Local Content Calendar<span>$800–$1,000 one-time · $100–$150/mo management</span></a></div><div class="wwjh-col"><h4>Fix the foundation</h4><small>Start here</small><a href="https://www.workwithjocel.com/systems-audit" data-wwj-menu="header_mega" data-wwj-target-service="systems-audit">Systems Audit<span>from $297</span></a><a href="https://www.workwithjocel.com/deliverability-dns-fix" data-wwj-menu="header_mega" data-wwj-target-service="deliverability-dns-fix">Email Deliverability &amp; DNS Fix<span>from $197</span></a></div><div class="wwjh-col"><h4>Respond &amp; convert</h4><small>Lead response</small><a href="https://www.workwithjocel.com/speed-to-lead-automation" data-wwj-menu="header_mega" data-wwj-target-service="speed-to-lead-automation">Speed-to-Lead Automation<span>from $497</span></a><a href="https://www.workwithjocel.com/crm-pipeline-build" data-wwj-menu="header_mega" data-wwj-target-service="crm-pipeline-build">CRM Pipeline Build<span>from $997</span></a><a href="https://www.workwithjocel.com/ai-sms-agent" data-wwj-menu="header_mega" data-wwj-target-service="ai-sms-agent">AI SMS Agent<span>from $1,297</span></a><a href="https://www.workwithjocel.com/ai-voice-agent" data-wwj-menu="header_mega" data-wwj-target-service="ai-voice-agent">AI Voice Agent<span>from $1,697</span></a></div><div class="wwjh-col"><h4>Retain &amp; grow</h4><small>Repeat revenue</small><a href="https://www.workwithjocel.com/review-engine" data-wwj-menu="header_mega" data-wwj-target-service="review-engine">Review Engine<span>from $397</span></a><a href="https://www.workwithjocel.com/database-reactivation" data-wwj-menu="header_mega" data-wwj-target-service="database-reactivation">Database Reactivation<span>from $597</span></a><a href="https://www.workwithjocel.com/email-sms-campaigns" data-wwj-menu="header_mega" data-wwj-target-service="email-sms-campaigns">Email &amp; SMS Campaigns<span>from $497</span></a></div><div class="wwjh-col"><h4>Measure</h4><small>Reporting</small><a href="https://www.workwithjocel.com/reporting-dashboard" data-wwj-menu="header_mega" data-wwj-target-service="reporting-dashboard">Reporting Dashboard<span>from $497</span></a></div></div>
+     <div class="wwjh-foot"><span class="wwjh-note">Not sure where to start? See every service on one map, or tick what you need.</span><span><a href="https://www.workwithjocel.com/service-map" data-wwj-menu="header_mega">Service map →</a> &nbsp;·&nbsp; <a href="https://www.workwithjocel.com/services#builder" data-wwj-menu="header_mega">Build your stack →</a></span></div></div></div>
+   <div class="wwjh-dd"><button type="button" class="wwjh-trigger" aria-expanded="false" aria-controls="wwjh-proof">Proof <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button>
+    <div class="wwjh-panel wwjh-proof" id="wwjh-proof"><a href="https://www.workwithjocel.com/case-study#casestudies" data-wwj-menu="header_proof">Case studies<span>Real builds and outcomes</span></a><a href="https://www.workwithjocel.com/email_hub" data-wwj-menu="header_proof">Email Campaign Hub<span>Live demo · email campaigns</span></a><a href="https://www.workwithjocel.com/content_hub" data-wwj-menu="header_proof">Content Hub<span>Live demo · social content</span></a><a href="https://www.workwithjocel.com/build-board" data-wwj-menu="header_proof">Build Board<span>What I am building now</span></a></div></div>
+   <a class="wwjh-link" href="https://www.workwithjocel.com/local-growth-system" data-wwj-menu="header">Growth System</a>
+   <a class="wwjh-link" href="https://www.workwithjocel.com/jocel-cubeta-portfolio-profile" data-wwj-menu="header">Portfolio</a>
+   <a class="wwjh-link" href="https://www.workwithjocel.com/blog" data-wwj-menu="header">Blog</a>
+   <a class="wwjh-link" href="https://www.workwithjocel.com/wiki" data-wwj-menu="header">AI Wiki</a>
+   <a class="wwjh-cta" href="https://www.workwithjocel.com/discovery-call-page" data-wwj-cta="header">Book a call <span aria-hidden="true">→</span></a>
+  </nav>
+  <button type="button" class="wwjh-burger" aria-label="Menu" aria-expanded="false" aria-controls="wwjh-mobile"><span></span><span></span><span></span></button>
+ </div>
+ <div class="wwjh-mobile" id="wwjh-mobile"><div class="wwjh-m-inner">
+  <div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Quick wins<small>5-day builds</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/lead-capture-widget" data-wwj-menu="mobile_menu" data-wwj-target-service="lead-capture-widget">Lead Capture Widget</a><a href="https://www.workwithjocel.com/rss-to-social-automation" data-wwj-menu="mobile_menu" data-wwj-target-service="rss-to-social-automation">RSS-to-Social Automation</a><a href="https://www.workwithjocel.com/local-content-calendar" data-wwj-menu="mobile_menu" data-wwj-target-service="local-content-calendar">Local Content Calendar</a></div></div><div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Fix the foundation<small>Start here</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/systems-audit" data-wwj-menu="mobile_menu" data-wwj-target-service="systems-audit">Systems Audit</a><a href="https://www.workwithjocel.com/deliverability-dns-fix" data-wwj-menu="mobile_menu" data-wwj-target-service="deliverability-dns-fix">Email Deliverability &amp; DNS Fix</a></div></div><div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Respond &amp; convert<small>Lead response</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/speed-to-lead-automation" data-wwj-menu="mobile_menu" data-wwj-target-service="speed-to-lead-automation">Speed-to-Lead Automation</a><a href="https://www.workwithjocel.com/crm-pipeline-build" data-wwj-menu="mobile_menu" data-wwj-target-service="crm-pipeline-build">CRM Pipeline Build</a><a href="https://www.workwithjocel.com/ai-sms-agent" data-wwj-menu="mobile_menu" data-wwj-target-service="ai-sms-agent">AI SMS Agent</a><a href="https://www.workwithjocel.com/ai-voice-agent" data-wwj-menu="mobile_menu" data-wwj-target-service="ai-voice-agent">AI Voice Agent</a></div></div><div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Retain &amp; grow<small>Repeat revenue</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/review-engine" data-wwj-menu="mobile_menu" data-wwj-target-service="review-engine">Review Engine</a><a href="https://www.workwithjocel.com/database-reactivation" data-wwj-menu="mobile_menu" data-wwj-target-service="database-reactivation">Database Reactivation</a><a href="https://www.workwithjocel.com/email-sms-campaigns" data-wwj-menu="mobile_menu" data-wwj-target-service="email-sms-campaigns">Email &amp; SMS Campaigns</a></div></div><div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Measure<small>Reporting</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/reporting-dashboard" data-wwj-menu="mobile_menu" data-wwj-target-service="reporting-dashboard">Reporting Dashboard</a></div></div><div class="wwjh-acc"><button type="button" aria-expanded="false"><span>Proof<small>Case studies and live demos</small></span><svg viewBox="0 0 12 12" aria-hidden="true"><path d="M2 4l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg></button><div class="wwjh-acc-body"><a href="https://www.workwithjocel.com/case-study#casestudies" data-wwj-menu="mobile_menu">Case studies</a><a href="https://www.workwithjocel.com/email_hub" data-wwj-menu="mobile_menu">Email Campaign Hub</a><a href="https://www.workwithjocel.com/content_hub" data-wwj-menu="mobile_menu">Content Hub</a><a href="https://www.workwithjocel.com/build-board" data-wwj-menu="mobile_menu">Build Board</a></div></div>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/service-map" data-wwj-menu="mobile_menu">Service map</a>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/services" data-wwj-menu="mobile_menu">Services &amp; packages</a>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/local-growth-system" data-wwj-menu="mobile_menu">Growth System</a>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/jocel-cubeta-portfolio-profile" data-wwj-menu="mobile_menu">Portfolio</a>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/blog" data-wwj-menu="mobile_menu">Blog</a>
+  <a class="wwjh-m-link" href="https://www.workwithjocel.com/wiki" data-wwj-menu="mobile_menu">AI Wiki</a>
+  <a class="wwjh-cta" href="https://www.workwithjocel.com/discovery-call-page" data-wwj-cta="mobile_menu">Book a free discovery call <span aria-hidden="true">→</span></a>
+ </div></div>
+</header><div class="wwjh-spacer" aria-hidden="true"></div>
+
+<div class="lib-page">
+ <section class="lib-hero"><div class="wrap">
+   <p class="kicker">AI Library · Private</p>
+   <h1>Cabinet of <em>Skills</em></h1>
+   <p>Every agent I can build, by department: what it does, what it needs, what it gives back, and the tools it uses. Hover a wiki tag to see its definition.</p>
+   <div class="lib-stats" id="wwjlib-stats"></div>
+   <div class="lib-actions"><a class="btn btn-ghost" href="/wiki">AI Wiki</a><a class="btn btn-ghost" href="/cabinet" aria-current="page" style="background:rgba(255,255,255,.12)">Cabinet of Skills</a><a class="btn btn-ghost" href="/use-cases">Use Cases</a></div>
+ </div></section>
+ <div class="lib-tools"><div class="wrap">
+   <label class="lib-search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="wwjlib-q" placeholder="Search skills, tools, outputs…" aria-label="Search agents"></label>
+   <div class="lib-row" id="wwjlib-dept" role="group" aria-label="Department"><span class="lib-row-label">Department</span></div>
+   <div class="lib-row" id="wwjlib-ind" role="group" aria-label="Industry"><span class="lib-row-label">Industry</span></div>
+   <span class="lib-count" id="wwjlib-count" aria-live="polite"></span>
+ </div></div>
+ <main class="lib-main"><div class="wrap" id="wwjlib-main"><p class="lib-empty">Loading…</p></div></main>
+ 
+</div>
+<footer class="wwjf">
+ <div class="wwjf-inner">
+  <div class="wwjf-brand">
+   <a class="wwjh-brand" href="https://www.workwithjocel.com" aria-label="Work with Jocel home" data-wwj-menu="footer"><img src="data:image/png;base64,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" alt="WWJ logo" width="34" height="34"><span class="wwjh-wm">Work<b></b>with<b></b>Jocel</span></a>
+   <p>CRM, automation and AI systems for local service businesses.</p>
+   <a class="wwjh-cta" href="https://www.workwithjocel.com/discovery-call-page" data-wwj-cta="footer">Book a discovery call <span aria-hidden="true">→</span></a>
+  </div>
+  <nav class="wwjf-col" aria-label="Services"><h4>Services</h4><a href="https://www.workwithjocel.com/service-map#quick-wins" data-wwj-menu="footer">Quick wins</a><a href="https://www.workwithjocel.com/service-map#foundation" data-wwj-menu="footer">Fix the foundation</a><a href="https://www.workwithjocel.com/service-map#respond" data-wwj-menu="footer">Respond &amp; convert</a><a href="https://www.workwithjocel.com/service-map#retain" data-wwj-menu="footer">Retain &amp; grow</a><a href="https://www.workwithjocel.com/service-map#measure" data-wwj-menu="footer">Measure</a><a href="https://www.workwithjocel.com/service-map" data-wwj-menu="footer">Service map</a><a href="https://www.workwithjocel.com/services" data-wwj-menu="footer">Services &amp; packages</a></nav>
+  <nav class="wwjf-col" aria-label="Proof"><h4>Proof</h4><a href="https://www.workwithjocel.com/case-study#casestudies" data-wwj-menu="footer">Case studies</a><a href="https://www.workwithjocel.com/email_hub" data-wwj-menu="footer">Email Campaign Hub</a><a href="https://www.workwithjocel.com/content_hub" data-wwj-menu="footer">Content Hub</a><a href="https://www.workwithjocel.com/build-board" data-wwj-menu="footer">Build Board</a></nav>
+  <nav class="wwjf-col" aria-label="Explore"><h4>Explore</h4><a href="https://www.workwithjocel.com/local-growth-system" data-wwj-menu="footer">Local Growth System</a><a href="https://www.workwithjocel.com/ai-visibility-engine" data-wwj-menu="footer">AI Visibility Engine</a><a href="https://www.workwithjocel.com/build-board" data-wwj-menu="footer">Build Board</a><a href="https://www.workwithjocel.com/jocel-cubeta-portfolio-profile" data-wwj-menu="footer">Portfolio</a><a href="https://www.workwithjocel.com/blog" data-wwj-menu="footer">Blog</a><a href="https://www.workwithjocel.com/wiki" data-wwj-menu="footer">AI Wiki</a></nav>
+ </div>
+ <div class="wwjf-bot">
+  <span>© 2026 Work with Jocel · Jocel Rengel Cubeta · Automation Architect &amp; Operations Strategist</span>
+  <span><a href="mailto:jocel@workwithjocel.online" data-wwj-cta="footer_email">jocel@workwithjocel.online</a> · <a href="https://www.workwithjocel.com/privacy-policy">Privacy Policy</a> · <a href="https://www.workwithjocel.com/terms-and-condition">Terms</a></span>
+ </div>
+</footer>
+
+</div>
+<script type="application/json" id="wwjlib-data">{"wiki":{"groups":[{"id":"ai-basics","name":"AI basics"},{"id":"claude","name":"Claude"},{"id":"agents","name":"Agents"},{"id":"prompts","name":"Prompts"},{"id":"process","name":"Process & frameworks"},{"id":"automation","name":"Automation"},{"id":"marketing","name":"Marketing terms"},{"id":"crm","name":"CRM terms"}],"terms":[{"term":"LLM","group":"ai-basics","def":"Large language model. The AI engine that reads and writes text by predicting the next words. Claude and ChatGPT are LLMs.","example":"You ask for a follow-up email, the LLM writes it.","related":["Token","Context window","Hallucination"]},{"term":"Generative AI","group":"ai-basics","def":"AI that creates new content (text, images, audio, video) instead of only sorting or predicting numbers.","example":"Writing ad copy or making an ad image from a short brief.","related":["LLM"]},{"term":"Token","group":"ai-basics","def":"The small piece of text an AI model reads and writes, roughly three quarters of a word. Usage limits and pricing are counted in tokens.","example":"A 750-word article is about 1,000 tokens.","related":["LLM","Context window"]},{"term":"Context window","group":"ai-basics","def":"How much text the AI can keep in mind at once: your instructions, files and the conversation so far. Anything outside it is not seen.","example":"A very long chat can push early instructions out, so the AI 'forgets' them.","related":["Token","Memory"]},{"term":"Hallucination","group":"ai-basics","def":"When AI states something false with confidence, such as a made-up price, fact or source.","example":"An agent quotes a service price that the business never set.","related":["Guardrails","QA checklist","Human-in-the-loop"]},{"term":"Claude","group":"claude","def":"Anthropic's AI assistant and family of models. It can write, analyse, code and use tools.","example":"Drafting an SOP from a voice note.","related":["LLM","Claude Code","MCP"]},{"term":"Claude Projects","group":"claude","def":"A workspace in Claude that keeps instructions and files together, so every chat in it starts with the same background.","example":"One project per client, holding their brand guide and offers.","related":["System prompt","Context window"]},{"term":"Claude Skills","group":"claude","def":"Packaged instructions (and sometimes scripts) that Claude loads when a task needs them, so it does that task the same way every time.","example":"A 'brand voice' skill that every email draft follows.","related":["SOP","System prompt"]},{"term":"Artifacts","group":"claude","def":"Things Claude makes that open in their own window: documents, web pages, diagrams or small apps you can share.","example":"A one-page client report you can send as a link.","related":["Claude"]},{"term":"MCP","group":"claude","def":"Model Context Protocol. An open standard that lets AI apps connect to other tools and data, such as a CRM, Gmail or a database.","example":"Claude reads new leads from the CRM through an MCP connector.","related":["Connector","API","Tool"]},{"term":"Connector","group":"claude","def":"A ready-made link between Claude and another app (Gmail, Google Drive, Notion...), often built on MCP.","example":"Turn on the Google Calendar connector so Claude can check free times.","related":["MCP","API"]},{"term":"Claude Code","group":"claude","def":"Claude as a coding agent. It reads files, runs commands and builds or fixes software and websites.","example":"Building this wiki page.","related":["AI agent"]},{"term":"AI agent","group":"agents","def":"An AI that works toward a goal on its own: it plans steps, uses tools and checks results, instead of answering one question.","example":"A Lead Qualification agent that asks questions, scores the lead and books a call.","related":["Tool","Orchestration","Human-in-the-loop"]},{"term":"Tool","group":"agents","def":"An action an agent is allowed to take, such as search the web, send an email or update a CRM contact.","example":"'Create contact' is a tool the agent can call.","related":["AI agent","API","MCP"]},{"term":"Sub-agent","group":"agents","def":"A smaller agent that a main agent hands one part of the job to.","example":"A research sub-agent collects competitor prices for the strategy agent.","related":["Orchestration","AI agent"]},{"term":"Memory","group":"agents","def":"Information an agent keeps between conversations, such as client preferences or past decisions.","example":"The agent remembers that a client only serves one county.","related":["Context window"]},{"term":"Orchestration","group":"agents","def":"Coordinating several agents or steps so the work happens in the right order and passes cleanly between them.","example":"Acquisition, then qualification, then the CRM follow-up, in one flow.","related":["Sub-agent","Workflow","Handoff"]},{"term":"Human-in-the-loop","group":"agents","def":"A step where a person checks or approves before the agent continues.","example":"The agent drafts the quote; the owner approves it before it is sent.","related":["Guardrails","QA checklist"]},{"term":"Prompt","group":"prompts","def":"The instruction you give an AI. Clear goal, context and format give better results.","example":"'Write 3 Facebook ad hooks for an HVAC tune-up offer, under 10 words each.'","related":["System prompt","Few-shot prompting"]},{"term":"System prompt","group":"prompts","def":"The standing instructions an AI or agent always follows: its role, rules, tone and limits.","example":"'You are the booking assistant for a plumbing company. Never quote prices.'","related":["Prompt","Guardrails"]},{"term":"Few-shot prompting","group":"prompts","def":"Showing the AI a few examples of what good looks like before asking for the real task.","example":"Paste 3 winning ad captions, then ask for 5 more in the same style.","related":["Prompt"]},{"term":"Prompt chaining","group":"prompts","def":"Splitting a big task into steps, where each answer feeds the next prompt.","example":"Step 1: research competitors. Step 2: find gaps. Step 3: write positioning.","related":["Workflow","Orchestration"]},{"term":"Guardrails","group":"prompts","def":"Rules and checks that stop an agent from doing or saying what it should not.","example":"The agent must hand pricing questions to a human.","related":["System prompt","Human-in-the-loop","Hallucination"]},{"term":"SOP","group":"process","def":"Standard operating procedure. Written steps for doing a task the same way every time. A good SOP is often the first draft of an agent.","example":"'How we follow up on a quote' in 6 steps.","related":["Workflow","Claude Skills"]},{"term":"Workflow","group":"process","def":"The full series of steps from start to finish for one job, including who or what does each step.","example":"New lead, then qualify, then book, then remind, then show up.","related":["SOP","Trigger","Orchestration"]},{"term":"QA checklist","group":"process","def":"A list of checks to test an agent or automation before and after it goes live.","example":"Does it answer after hours? Does it refuse to quote prices?","related":["Human-in-the-loop","Hallucination"]},{"term":"Handoff","group":"process","def":"The point where work passes from one agent, tool or person to the next.","example":"Marketing hands a qualified lead to the CRM, and Operations takes over.","related":["Orchestration","Pipeline"]},{"term":"KPI","group":"process","def":"Key performance indicator. A number that shows if something is working.","example":"Calls booked per week, cost per lead.","related":["CPL","ROAS"]},{"term":"Trigger","group":"automation","def":"The event that starts an automation.","example":"'New form submitted' or 'Tag added: hot lead'.","related":["Action","Webhook","Workflow"]},{"term":"Action","group":"automation","def":"What the automation does after the trigger.","example":"Send an SMS, create a task, move a pipeline stage.","related":["Trigger"]},{"term":"Webhook","group":"automation","def":"A message one app sends to another the moment something happens, so the second app can react right away.","example":"The booking tool sends a webhook to Make when a call is booked.","related":["Trigger","API"]},{"term":"API","group":"automation","def":"Application programming interface. The 'door' software uses to talk to other software: read data or take actions.","example":"An agent uses the CRM's API to add a contact.","related":["Webhook","MCP","Tool"]},{"term":"Make scenario","group":"automation","def":"An automation built in Make.com: a visual chain of a trigger and actions across apps.","example":"Form, then Google Sheet, then Slack alert.","related":["Zap","Trigger","Action"]},{"term":"Zap","group":"automation","def":"An automation built in Zapier: a trigger plus one or more actions.","example":"New Facebook lead, then add to CRM.","related":["Make scenario","Trigger"]},{"term":"ICP","group":"marketing","def":"Ideal customer profile. A clear description of the client who fits best and buys most easily.","example":"Homeowners within 20 miles, houses over 10 years old, AC older than 8 years.","related":["Lead scoring","Segment"]},{"term":"Lead magnet","group":"marketing","def":"Something free and useful offered in exchange for contact details.","example":"'5 signs your water heater is about to fail' checklist.","related":["Opt-in","Funnel"]},{"term":"Hook","group":"marketing","def":"The first line or first seconds of an ad or post. Its job is to stop the scroll.","example":"'Burst pipe at 2am? We answer.'","related":["Ad fatigue","A/B test"]},{"term":"Lead scoring","group":"marketing","def":"Giving each lead points for fit and readiness so the best ones get called first.","example":"In the service area +10, needs help this week +20.","related":["ICP","Tag"]},{"term":"CPL","group":"marketing","def":"Cost per lead. Ad spend divided by the number of leads.","example":"$600 spent and 40 leads = $15 CPL.","related":["ROAS","KPI"]},{"term":"CTR","group":"marketing","def":"Click-through rate. The share of people who saw an ad and clicked it.","example":"20 clicks from 1,000 views = 2% CTR.","related":["Hook","Ad fatigue"]},{"term":"ROAS","group":"marketing","def":"Return on ad spend. Revenue earned for every dollar spent on ads.","example":"$5,000 of jobs from $1,000 of ads = 5x ROAS.","related":["CPL","KPI"]},{"term":"A/B test","group":"marketing","def":"Running two versions (of an ad, email or page) to see which one performs better.","example":"Two hooks, same image, same budget, for one week.","related":["Hook","CTR"]},{"term":"Ad fatigue","group":"marketing","def":"When people have seen an ad too often, so results drop and costs rise.","example":"CTR falls week after week while CPL climbs.","related":["CTR","Hook"]},{"term":"Meta Ad Library","group":"marketing","def":"Meta's free public search of the ads currently running on Facebook and Instagram.","example":"Check which offers local HVAC competitors are advertising.","related":["Hook"]},{"term":"CRM","group":"crm","def":"Customer relationship management. The system that stores contacts, conversations, deals and automations.","example":"Systeme.io, GoHighLevel, HubSpot.","related":["Pipeline","Tag","Segment"]},{"term":"Pipeline","group":"crm","def":"The stages a lead moves through until they buy or say no.","example":"New lead, then qualified, then quote sent, then won or lost.","related":["CRM","Handoff"]},{"term":"Tag","group":"crm","def":"A label on a contact that you can filter by and use to start automations.","example":"'hot-lead', 'water-heater', 'past-client'.","related":["Segment","Trigger"]},{"term":"Segment","group":"crm","def":"A group of contacts that share something, used to send the right message to the right people.","example":"All past clients who had an AC tune-up last spring.","related":["Tag","Sequence"]},{"term":"Sequence","group":"crm","def":"A series of emails or texts sent automatically over days or weeks.","example":"A 5-email welcome series after someone downloads a guide.","related":["Segment","Opt-in"]},{"term":"Opt-in","group":"crm","def":"When someone gives permission to be contacted, usually by filling in a form.","example":"Entering an email to get the free checklist.","related":["Lead magnet","Funnel"]},{"term":"Funnel","group":"crm","def":"The set of pages and steps that turn a visitor into a lead, then a client.","example":"Ad, then landing page, then booking form, then thank-you page.","related":["Opt-in","Lead magnet"]},{"term":"Speed to lead","group":"crm","def":"How fast a business answers a new lead. Faster replies usually win more jobs.","example":"A text goes out within 60 seconds of a form being sent.","related":["Missed-call text-back"]},{"term":"Missed-call text-back","group":"crm","def":"An automation that texts a caller right away when their call is not answered.","example":"'Sorry we missed you! What can we help with?'","related":["Speed to lead","Trigger"]}]},"agents":{"departments":[{"id":"marketing","name":"Marketing","tagline":"Getting leads and clients in"},{"id":"operations","name":"Operations","tagline":"What happens inside the CRM"}],"industries":["Plumbing","HVAC","Coaches","Other service"],"agents":[{"id":"acquisition","dept":"marketing","core":true,"name":"Acquisition Agent","job":"Finds and attracts new leads","skills":["Define the target audience (ICP)","Find lead sources: Google Maps, directories, Facebook groups, LinkedIn","Build lead lists","Enrich contact info","Check lead fit","Draft first outreach","Track which channel brings leads"],"inputs":["Offer","Service area","Ideal client","Budget"],"outputs":["ICP profile","Lead list","Outreach drafts","Channel shortlist"],"tools":["Google Maps","Apollo","Clay","CRM"],"example":{"industry":"Plumbing","text":"Finds property managers within 20 miles who look after older buildings."},"wiki":["ICP","Lead scoring","CRM"],"useCase":{"industry":"Plumbing","scenario":"A plumber gets work only from word of mouth and has slow months.","before":"The owner has no list of who to contact, and outreach happens only when work is slow.","after":"Every week the agent delivers a fresh list of property managers and drafts the first message for each one.","benefit":"A steady flow of commercial leads, without the owner spending evenings researching."}},{"id":"qualification","dept":"marketing","core":true,"name":"Lead Qualification Agent","job":"Decides who is worth a call","skills":["Ask qualifying questions: budget, need, timing, decision maker","Check the service area","Score each lead","Flag spam and duplicates","Tag hot / warm / cold","Book calls for hot leads"],"inputs":["Form answers","Chat or call notes","Scoring rules"],"outputs":["Lead score","Tag","Short summary","Routed to CRM or nurture"],"tools":["CRM forms","Chatbot","Calendar booking"],"example":{"industry":"HVAC","text":"\"Is your AC down right now?\" Yes + inside the service area = hot, booked the same day."},"wiki":["Lead scoring","ICP","Tag","Handoff"],"useCase":{"industry":"HVAC","scenario":"Summer ads bring in lots of form fills, but many are out of area or just price shopping.","before":"The office calls every lead in order, and urgent jobs wait behind tyre-kickers.","after":"The agent asks 4 questions, scores each lead and books hot ones straight into the calendar.","benefit":"The team only calls ready buyers, and emergency jobs are booked first."}},{"id":"ads","dept":"marketing","core":true,"name":"Ads Agent","job":"Runs and watches paid ads","skills":["Pick target audiences","Structure campaigns and ad sets","Write ad copy","Set and pace the budget","Track CPL, CTR, ROAS","Spot ad fatigue","Suggest A/B tests","Recommend pause or scale"],"inputs":["Offer","Budget","Area","Creatives","Past ad data"],"outputs":["Campaign plan","Ad copy","Audience setup","Weekly report","Pause / scale list"],"tools":["Meta Ads Manager","Google Ads","TikTok Ads"],"example":{"industry":"Coaches","text":"Runs webinar ads and pauses any ad above $15 per lead."},"wiki":["CPL","CTR","ROAS","Ad fatigue","A/B test"],"useCase":{"industry":"Coaches","scenario":"A coach spends on Facebook ads but can't tell which ads bring sign-ups.","before":"Ads run for weeks untouched and the budget leaks into ads that stopped working.","after":"The agent checks results every week, pauses costly ads and moves budget to the winners.","benefit":"A lower cost per lead from the same budget, and a clear weekly report."}},{"id":"creative","dept":"marketing","core":true,"name":"Creative Agent","job":"Makes the ad and content assets","skills":["Find hooks and angles from customer pains","Write copy variations","Write short-video scripts","Write image and video briefs","Check the brand voice","Resize for each platform"],"inputs":["Offer","Audience pains","Brand kit","Past winning ads"],"outputs":["Hook list","Scripts","Creative briefs","Ad variations"],"tools":["Claude","Canva","CapCut"],"example":{"industry":"Plumbing","text":"\"Burst pipe at 2am? We answer.\" 3 hooks and 3 images to test."},"wiki":["Hook","A/B test","Ad fatigue"],"useCase":{"industry":"Plumbing","scenario":"The same two ads have run for months and results are dropping.","before":"New creatives are only made when someone finds time, so ads go stale.","after":"The agent turns customer complaints and reviews into fresh hooks, scripts and image briefs each month.","benefit":"New ads ready to test every month, without hiring a designer for every round."}},{"id":"strategy","dept":"marketing","core":true,"name":"Strategy Agent","job":"Decides where to focus","skills":["Audit current marketing","Set goals and KPIs","Pick channels","Shape the offer","Split the budget","Write a 90-day plan"],"inputs":["Goals","Current numbers","Budget","Competitor report"],"outputs":["Marketing plan","KPI targets","Channel mix"],"tools":["Claude","Google Sheets","Ad and CRM reports"],"example":{"industry":"HVAC","text":"Sell maintenance plans before summer, raise ad spend in peak season."},"wiki":["KPI","ICP","ROAS"],"useCase":{"industry":"HVAC","scenario":"An HVAC company is fully booked in July and quiet in spring.","before":"Marketing is reactive: ads go on when it's quiet, and off when it's busy.","after":"The agent builds a 90-day plan: maintenance-plan offers in spring, emergency ads in peak season.","benefit":"Steadier revenue across the year and a budget that follows the seasons."}},{"id":"manager","dept":"marketing","core":true,"name":"Marketing Manager Agent","job":"Keeps the plan moving","skills":["Run the content calendar","Send task reminders","Weekly KPI report","Flag what's working and what's not","Write the next-step list"],"inputs":["Calendar","Ad numbers","CRM numbers"],"outputs":["Weekly report","Updated calendar","Action list"],"tools":["Notion or ClickUp","Google Sheets","Slack"],"example":{"industry":"Coaches","text":"Monday report: leads, calls booked, cost per call."},"wiki":["KPI","CPL"],"useCase":{"industry":"Coaches","scenario":"A coach has a plan but loses track of posts, launches and numbers.","before":"Tasks slip and nobody looks at the numbers until the end of the month.","after":"Every Monday the agent sends one report with the numbers, what worked and this week's 3 actions.","benefit":"The plan actually happens, and problems are caught in days, not months."}},{"id":"competitor","dept":"marketing","core":true,"name":"Competitor & Industry Agent","job":"Studies who else sells the same thing","skills":["Find competitors: same industry, service and area","Compare services and prices","Read their reviews: what customers love or hate","Check their ads (Meta Ad Library)","Find website and SEO gaps","Track industry trends and busy seasons"],"inputs":["Industry","Services","Service area","Client website"],"outputs":["Competitor table","Gaps and opportunities","Positioning angles"],"tools":["Google Maps","Meta Ad Library","Google search","Review sites"],"example":{"industry":"HVAC","text":"See the HVAC version below."},"variant":{"name":"HVAC Competitor Agent","industry":"HVAC","searches":["HVAC companies within 25 miles","Same services: AC repair, furnace install, maintenance plans","Google Maps top 10 for \"AC repair near me\""],"checks":["Prices and specials (e.g. a $79 tune-up)","Reviews: slow response? no-shows?","Active Facebook ads and offers","24/7 service, financing, warranties"],"output":"A table of 10 competitors + 3 ways the client can stand out"},"wiki":["Meta Ad Library","ICP"],"useCase":{"industry":"HVAC","scenario":"A new HVAC client asks why competitors get more calls.","before":"Competitor research is a few random Google searches, done once.","after":"The agent builds a table of the top 10 local competitors: services, prices, reviews and ads.","benefit":"Clear angles to stand out (for example faster response or financing), backed by what customers complain about."}},{"id":"reviews","dept":"marketing","core":false,"name":"Reviews & Reputation Agent","job":"Builds trust that brings more leads","skills":["Ask happy clients for reviews","Draft replies to every review","Flag bad reviews fast"],"inputs":["Finished jobs","Review links"],"outputs":["Review requests","Reply drafts","Alerts"],"tools":["Google Business Profile","CRM","SMS"],"example":{"industry":"Plumbing","text":"Texts a review link 1 day after each finished job."},"wiki":["Trigger","Sequence"],"useCase":{"industry":"Plumbing","scenario":"Happy customers rarely leave reviews on their own.","before":"The business has few, old reviews and replies to none of them.","after":"Every finished job triggers a review request, and every new review gets a reply draft.","benefit":"More recent reviews, which helps win the call when people compare companies."}},{"id":"local-seo","dept":"marketing","core":false,"name":"Local SEO / Google Business Profile Agent","job":"Gets the client found on Google Maps","skills":["Keep the listing updated","Post weekly updates and photos","Answer Q&A","Use local keywords"],"inputs":["Services","Area","Photos"],"outputs":["Posts","Updated listing","Keyword list"],"tools":["Google Business Profile"],"example":{"industry":"HVAC","text":"Weekly post with a job photo and the town name."},"wiki":["ICP"],"useCase":{"industry":"HVAC","scenario":"The listing was set up years ago and never touched.","before":"Old hours, few photos, no posts.","after":"The agent keeps details current and posts weekly with real job photos.","benefit":"A more active listing that gives searchers more reasons to call."}},{"id":"content","dept":"marketing","core":false,"name":"Content & Social Agent","job":"Turns the strategy into posts","skills":["Plan the posting calendar","Draft posts and captions","Turn one idea into many posts"],"inputs":["Strategy","Offers","Client wins"],"outputs":["Post drafts","Calendar"],"tools":["Canva","Meta Business Suite","Claude"],"example":{"industry":"Coaches","text":"One client win becomes a carousel, a reel script and an email."},"wiki":["Hook"],"useCase":{"industry":"Coaches","scenario":"A coach knows they should post but never has time.","before":"Posts happen in bursts, then nothing for weeks.","after":"The agent drafts a month of posts from the strategy, ready to review in one sitting.","benefit":"Consistent posting with one review session per month."}},{"id":"contacts","dept":"operations","core":true,"name":"Contact Manager Agent","job":"Keeps the contact list clean","skills":["Remove duplicates","Add tags, build segments","Fill missing fields","Flag bad emails and phones","Keep the lead source on every contact"],"inputs":["Contact list","Tag rules"],"outputs":["Clean list","Segments","Data report"],"tools":["CRM","Google Sheets"],"example":{"industry":"Plumbing","text":"Tags contacts by job type: drain, water heater, emergency."},"wiki":["Tag","Segment","CRM"],"useCase":{"industry":"Plumbing","scenario":"Years of contacts sit in the CRM with no tags and many duplicates.","before":"Emails go to everyone, so they feel irrelevant and bounce.","after":"The agent cleans the list and tags each contact by job type and last service date.","benefit":"Targeted offers to the right people (for example water-heater owners), and fewer bounces."}},{"id":"pipeline","dept":"operations","core":true,"name":"Pipeline Agent (lead → client)","job":"Moves every lead to a yes or a no","skills":["Move deals to the right stage","Create follow-up tasks","Alert on stuck deals","Summarize call notes","Mark won or lost, with a reason"],"inputs":["Stages","Calls","Emails","Notes"],"outputs":["Updated stages","Tasks","Daily summary"],"tools":["CRM pipeline","Calendar"],"example":{"industry":"HVAC","text":"Quote sent, no reply in 2 days → follow-up task."},"wiki":["Pipeline","Handoff","Trigger"],"useCase":{"industry":"HVAC","scenario":"Quotes go out but nobody follows up in time.","before":"Deals sit in 'quote sent' for weeks and quietly die.","after":"The agent flags every quote with no reply after 2 days and creates the follow-up task.","benefit":"More quotes turn into jobs, and the owner sees the pipeline in one daily summary."}},{"id":"email","dept":"operations","core":true,"name":"Email Marketing Agent","job":"Keeps leads and clients warm","skills":["Write email sequences","Write newsletters and subject lines","Send to the right segment","Track opens, clicks, replies","Win back cold contacts"],"inputs":["Segment","Goal","Offer"],"outputs":["Sequences","Newsletters","Campaign report"],"tools":["CRM email","Mailchimp"],"example":{"industry":"Coaches","text":"5-email welcome series after a free guide."},"wiki":["Sequence","Segment","Opt-in"],"useCase":{"industry":"Coaches","scenario":"People download the free guide and never hear from the coach again.","before":"Leads go cold within a week.","after":"The agent writes and runs a 5-email welcome series that ends with a booking link.","benefit":"More discovery calls from leads the coach already paid to get."}},{"id":"funnel","dept":"operations","core":true,"name":"Funnel Agent","job":"Turns visitors into leads","skills":["Write page copy","Build forms and opt-ins","Set up thank-you pages","Test every link and form","Track the conversion rate"],"inputs":["Offer","Lead magnet","Audience"],"outputs":["Funnel map","Page copy","Test checklist"],"tools":["Systeme.io","GoHighLevel"],"example":{"industry":"Plumbing","text":"\"Free water heater check\" page → booking form."},"wiki":["Funnel","Lead magnet","Opt-in","QA checklist"],"useCase":{"industry":"Plumbing","scenario":"Ads send people to the homepage, where they leave.","before":"No clear next step, so few visitors turn into leads.","after":"The agent builds a one-offer page with a short booking form, and tests every link.","benefit":"More of the paid clicks turn into booked visits."}},{"id":"workflow","dept":"operations","core":true,"name":"Workflow & Automation Agent","job":"Connects the steps so nothing is manual","skills":["Map triggers and actions","Build automations","Test before going live","Watch for errors","Hand off between agents and people"],"inputs":["Process description","Tools in use"],"outputs":["Workflow map","Automation","Test checklist"],"tools":["CRM workflows","Make","Zapier"],"example":{"industry":"HVAC","text":"Job done → invoice → review request 2 days later."},"wiki":["Trigger","Action","Webhook","Make scenario","Zap","Workflow"],"useCase":{"industry":"HVAC","scenario":"After each job the office does the same 5 admin steps by hand.","before":"Invoices and review requests are late or forgotten on busy days.","after":"Marking a job done starts the invoice, the thank-you text and the review request.","benefit":"Hours of admin saved each week, and no step is skipped when it's busy."}},{"id":"speed-to-lead","dept":"operations","core":false,"name":"Speed-to-Lead Agent","job":"Answers new leads in seconds","skills":["Missed-call text-back","Instant reply to new forms","Hand hot leads to the team"],"inputs":["Missed calls","New forms"],"outputs":["Texts sent","Lead tagged"],"tools":["CRM SMS","Phone system"],"example":{"industry":"Plumbing","text":"Missed call at 9pm → text within a minute."},"wiki":["Speed to lead","Missed-call text-back","Trigger"],"useCase":{"industry":"Plumbing","scenario":"Calls are missed while the plumber is on a job.","before":"The caller rings the next plumber on Google.","after":"The agent texts back right away, asks what's wrong and alerts the team.","benefit":"Fewer lost jobs from missed calls."}},{"id":"booking","dept":"operations","core":false,"name":"Booking & Reminder Agent","job":"Fills the calendar, cuts no-shows","skills":["Confirm bookings","Send reminders","Rebook no-shows"],"inputs":["Calendar","Bookings"],"outputs":["Confirmations","Reminders","Rebooked calls"],"tools":["CRM calendar","Calendly"],"example":{"industry":"Coaches","text":"Reminder 24 hours and 1 hour before each call."},"wiki":["Sequence","Trigger"],"useCase":{"industry":"Coaches","scenario":"Discovery calls get booked, but people don't show up.","before":"Empty call slots and manual chasing.","after":"Confirmations and reminders go out automatically, and no-shows get a rebooking link.","benefit":"Fewer empty slots and less chasing."}},{"id":"onboarding","dept":"operations","core":false,"name":"Client Onboarding Agent","job":"Starts every client the same way","skills":["Send a welcome message","Collect the intake form","Share a first-steps checklist"],"inputs":["New client","Offer bought"],"outputs":["Welcome pack","Intake answers","Tasks"],"tools":["CRM","Forms","Email"],"example":{"industry":"Coaches","text":"Payment → welcome email → intake form → kickoff call link."},"wiki":["Workflow","SOP"],"useCase":{"industry":"Coaches","scenario":"Each new client gets a slightly different start.","before":"Missing intake info and a slow first week.","after":"Payment triggers the same welcome, intake form and kickoff booking every time.","benefit":"A professional start for every client, with no forgotten steps."}},{"id":"reporting","dept":"operations","core":false,"name":"CRM Reporting Agent","job":"Shows how the CRM is doing","skills":["Weekly pipeline numbers","Data health check","Lead source report"],"inputs":["CRM data"],"outputs":["Weekly report"],"tools":["CRM reports","Google Sheets"],"example":{"industry":"HVAC","text":"Leads by source, quotes sent, jobs won, this week vs last."},"wiki":["KPI","Pipeline"],"useCase":{"industry":"HVAC","scenario":"The owner doesn't know which source brings the jobs that pay.","before":"Decisions are based on gut feeling.","after":"A weekly report shows leads, quotes and wins by source.","benefit":"Budget goes to the sources that bring paying jobs."}}]}}</script>
+<script>
+/* WWJ AI Library: wiki, cabinet and use-cases logic. Reads its data from #wwjlib-data. Safe to include once per page. */
+(function () {
+  'use strict';
+  var root = document.querySelector('.wwjlib');
+  if (!root || root.getAttribute('data-ready')) return;
+  root.setAttribute('data-ready', '1');
+
+  // Password for /cabinet and /use-cases. A SIMPLE gate: it keeps casual visitors out,
+  // but anyone who reads the page code can get past it. Keep client-confidential info off these pages.
+  // To change it: put the SHA-256 hash of the new password here, rebuild, and paste again.
+  var PASSWORD_HASH = '5d6129e7a09eca69d318951b512155758cb6043b883bc0c75be633bd1618f7b1';
+  var UNLOCK_KEY = 'ai-library-unlocked';
+  var URL_WIKI = '/wiki', URL_CABINET = '/cabinet', URL_CASES = '/use-cases';
+
+  var DATA;
+  try { DATA = JSON.parse(document.getElementById('wwjlib-data').textContent); } catch (e) { return; }
+  var PAGE = root.getAttribute('data-wwj-page');
+
+  /* ---------- helpers ---------- */
+  function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, ''); }
+  function norm(s) { return String(s || '').toLowerCase(); }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, attrs, kids) {
+    var n = document.createElement(tag);
+    if (attrs) Object.keys(attrs).forEach(function (k) {
+      if (attrs[k] == null) return;
+      if (k === 'text') n.textContent = attrs[k];
+      else if (k === 'class') n.className = attrs[k];
+      else n.setAttribute(k, attrs[k]);
+    });
+    (kids || []).forEach(function (c) { if (c) n.appendChild(typeof c === 'string' ? document.createTextNode(c) : c); });
+    return n;
+  }
+  function list(items) { return el('ul', null, items.map(function (s) { return el('li', { text: s }); })); }
+  function deptName(d) { return d === 'marketing' ? 'Marketing' : 'Operations'; }
+  function badge(a) { return el('span', { class: 'badge ' + (a.dept === 'marketing' ? 'mkt' : 'ops'), text: deptName(a.dept) }); }
+
+  function chips(box, options, onChange) {
+    var current = options[0].value;
+    options.forEach(function (o) {
+      var b = el('button', { type: 'button', class: 'chip', 'aria-pressed': o.value === current ? 'true' : 'false', text: o.label });
+      b.addEventListener('click', function () {
+        current = o.value;
+        [].forEach.call(box.querySelectorAll('.chip'), function (c) { c.setAttribute('aria-pressed', 'false'); });
+        b.setAttribute('aria-pressed', 'true');
+        onChange();
+      });
+      box.appendChild(b);
+    });
+    return {
+      get: function () { return current; },
+      reset: function () { var f = box.querySelector('.chip'); if (f && current !== options[0].value) f.click(); }
+    };
+  }
+
+  function stats(items) {
+    var box = $('wwjlib-stats');
+    items.forEach(function (t) { box.appendChild(el('span', { text: t })); });
+  }
+
+  function scrollToHash() {
+    if (!location.hash) return;
+    var t = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+    if (t && root.contains(t)) t.scrollIntoView();
+  }
+
+  // If a link points at a card that a filter hides, clear the filters, then scroll to it.
+  function followHash(resetFilters, render) {
+    function go() {
+      var id = decodeURIComponent(location.hash.slice(1));
+      if (id && !document.getElementById(id)) { resetFilters(); render(); }
+      scrollToHash();
+    }
+    window.addEventListener('hashchange', go);
+    go();
+  }
+
+  /* ---------- wiki tags with hover / focus definitions ---------- */
+  var wikiIdx = {};
+  (DATA.wiki ? DATA.wiki.terms : []).forEach(function (t) { wikiIdx[norm(t.term)] = t; });
+
+  function wikiTags(terms) {
+    return el('div', { class: 'rel' }, terms.map(function (t) {
+      var entry = wikiIdx[norm(t)];
+      return el('a', { class: 'wtag', href: URL_WIKI + '#t-' + slug(t), 'data-def': entry ? entry.def : null, text: t });
+    }));
+  }
+
+  function initTips() {
+    var tip = null;
+    function hide() { if (tip) { tip.remove(); tip = null; } }
+    function show(target) {
+      var def = target.getAttribute('data-def');
+      if (!def) return;
+      hide();
+      tip = el('div', { class: 'lib-tip', role: 'tooltip' }, [el('b', { text: target.textContent }), def]);
+      document.body.appendChild(tip);
+      var r = target.getBoundingClientRect(), tw = tip.offsetWidth, th = tip.offsetHeight;
+      var top = r.top - th - 8;
+      if (top < 80) top = r.bottom + 8; // stay clear of the fixed site header
+      tip.style.left = Math.min(Math.max(8, r.left), window.innerWidth - tw - 8) + 'px';
+      tip.style.top = top + 'px';
+    }
+    root.addEventListener('mouseover', function (e) { var t = e.target.closest && e.target.closest('.wtag'); if (t) show(t); });
+    root.addEventListener('mouseout', function (e) { if (e.target.closest && e.target.closest('.wtag')) hide(); });
+    root.addEventListener('focusin', function (e) { if (e.target.classList && e.target.classList.contains('wtag')) show(e.target); });
+    root.addEventListener('focusout', hide);
+    window.addEventListener('scroll', hide, { passive: true });
+  }
+
+  /* ---------- password gate ---------- */
+  function sha256(text) {
+    return crypto.subtle.digest('SHA-256', new TextEncoder().encode(text)).then(function (buf) {
+      return Array.prototype.map.call(new Uint8Array(buf), function (b) { return ('0' + b.toString(16)).slice(-2); }).join('');
+    });
+  }
+
+  // Inside the systeme.io editor the gate is skipped, so it never covers Save / Publish.
+  function inEditor() {
+    var host = location.hostname, p = /^https?:$/.test(location.protocol) ? location.pathname : '';
+    return (/(^|\.)systeme\.io$/i.test(host) && !/^jocel\.systeme\.io$/i.test(host)) ||
+      /\/(dashboard|editor|page-editor|builder)(\/|$)/i.test(p) ||
+      (window.self !== window.top && /systeme\.io/i.test(document.referrer || ''));
+  }
+
+  function gate(title) {
+    return new Promise(function (resolve) {
+      var ok = false;
+      try { ok = sessionStorage.getItem(UNLOCK_KEY) === PASSWORD_HASH; } catch (e) {}
+      if (ok || inEditor()) { resolve(); return; }
+
+      root.classList.add('locked');
+      var input = el('input', { type: 'password', autocomplete: 'current-password', placeholder: 'Password', 'aria-label': 'Password' });
+      var err = el('p', { class: 'err', role: 'alert' });
+      var form = el('form', null, [
+        el('p', { class: 'kicker', text: 'AI Library · Private' }),
+        el('h2', { text: title }),
+        el('p', { text: 'Enter the password to open the agent cards and use cases.' }),
+        input,
+        el('button', { type: 'submit', text: 'Open' }),
+        err,
+        el('a', { href: URL_WIKI, text: 'Go to the public AI Wiki instead' })
+      ]);
+      var box = el('div', { class: 'lib-gate' }, [form]);
+      root.appendChild(box);
+      input.focus();
+      form.addEventListener('submit', function (e) {
+        e.preventDefault();
+        if (!(window.crypto && crypto.subtle)) { err.textContent = 'This browser cannot check the password. Open the page over https.'; return; }
+        sha256(input.value.trim()).then(function (h) {
+          if (h !== PASSWORD_HASH) { err.textContent = 'That password is not right. Try again.'; input.select(); return; }
+          try { sessionStorage.setItem(UNLOCK_KEY, h); } catch (e2) {}
+          box.remove();
+          root.classList.remove('locked');
+          resolve();
+        });
+      });
+    });
+  }
+
+  /* ---------- page: wiki ---------- */
+  function pageWiki() {
+    var wiki = DATA.wiki, main = $('wwjlib-main'), q = $('wwjlib-q'), count = $('wwjlib-count');
+    stats([wiki.terms.length + ' terms', wiki.groups.length + ' groups']);
+    var group = chips($('wwjlib-groups'), [{ value: 'all', label: 'All' }].concat(wiki.groups.map(function (g) { return { value: g.id, label: g.name }; })), render);
+
+    function render() {
+      var term = norm(q.value.trim()), g = group.get(), shown = 0;
+      main.textContent = '';
+      wiki.groups.forEach(function (grp) {
+        if (g !== 'all' && g !== grp.id) return;
+        var items = wiki.terms.filter(function (t) {
+          return t.group === grp.id && (!term || norm(t.term + ' ' + t.def + ' ' + t.example).indexOf(term) !== -1);
+        }).sort(function (a, b) { return a.term.localeCompare(b.term); });
+        if (!items.length) return;
+        shown += items.length;
+        main.appendChild(el('section', { class: 'lib-sec', id: 'g-' + grp.id }, [
+          el('div', { class: 'lib-sec-head' }, [el('h2', { text: grp.name }), el('p', { text: items.length + (items.length === 1 ? ' term' : ' terms') })]),
+          el('div', { class: 'lib-grid' }, items.map(function (t) {
+            return el('article', { class: 'term', id: 't-' + slug(t.term) }, [
+              el('h3', { text: t.term }),
+              el('p', { class: 'def', text: t.def }),
+              el('p', { class: 'ex' }, [el('b', { text: 'Example: ' }), t.example]),
+              t.related && t.related.length ? el('div', { class: 'rel' }, t.related.map(function (r) {
+                var e = wikiIdx[norm(r)];
+                return el('a', { class: 'wtag', href: '#t-' + slug(r), 'data-def': e ? e.def : null, text: r });
+              })) : null
+            ]);
+          }))
+        ]));
+      });
+      count.textContent = shown + ' of ' + wiki.terms.length + ' terms';
+      if (!shown) main.appendChild(el('p', { class: 'lib-empty', text: 'No term matches "' + q.value.trim() + '". Try a shorter word.' }));
+    }
+    q.addEventListener('input', render);
+    initTips();
+    render();
+    followHash(function () { q.value = ''; group.reset(); }, render);
+  }
+
+  /* ---------- page: cabinet ---------- */
+  function cardText(a) {
+    return [
+      a.name + ' (' + deptName(a.dept) + ')', a.job, '',
+      'Skills:', a.skills.map(function (s) { return '- ' + s; }).join('\n'), '',
+      'In: ' + a.inputs.join(', '),
+      'Out: ' + a.outputs.join(', '),
+      'Tools: ' + a.tools.join(', '),
+      'Example (' + a.example.industry + '): ' + a.example.text
+    ].join('\n');
+  }
+
+  function agentCard(a) {
+    var note = el('span', { class: 'copied', 'aria-live': 'polite' });
+    var copy = el('button', { type: 'button', class: 'btn btn-line btn-sm', text: 'Copy card' });
+    copy.addEventListener('click', function () {
+      if (!(navigator.clipboard && navigator.clipboard.writeText)) { note.textContent = 'Copy is not available here'; return; }
+      navigator.clipboard.writeText(cardText(a)).then(function () {
+        note.textContent = 'Copied'; setTimeout(function () { note.textContent = ''; }, 1800);
+      }, function () { note.textContent = 'Copy blocked by the browser'; });
+    });
+    return el('article', { class: 'agent' + (a.core ? '' : ' sug'), id: a.id, 'data-dept': a.dept }, [
+      el('div', { class: 'agent-head' }, [
+        el('div', { class: 'badges' }, [badge(a), a.core ? null : el('span', { class: 'badge sug', text: 'Suggested' })]),
+        el('h3', { text: a.name }),
+        el('p', { class: 'agent-job', text: a.job })
+      ]),
+      el('div', null, [el('h4', { text: 'Skills' }), list(a.skills)]),
+      el('div', { class: 'io' }, [
+        el('div', null, [el('h4', { text: 'In' }), el('p', { text: a.inputs.join(', ') })]),
+        el('span', { class: 'arr', 'aria-hidden': 'true', text: '→' }),
+        el('div', null, [el('h4', { text: 'Out' }), el('p', { text: a.outputs.join(', ') })])
+      ]),
+      el('div', null, [el('h4', { text: 'Tools' }), el('div', { class: 'tools' }, a.tools.map(function (t) { return el('span', { text: t }); }))]),
+      el('p', { class: 'agent-ex' }, [el('b', { text: 'Example (' + a.example.industry + '): ' }), a.example.text]),
+      a.wiki && a.wiki.length ? el('div', null, [el('h4', { text: 'Wiki terms' }), wikiTags(a.wiki)]) : null,
+      el('div', { class: 'acts' }, [
+        el('a', { class: 'btn btn-ind btn-sm', href: URL_CASES + '#uc-' + a.id, text: 'See use case →' }),
+        copy, note
+      ])
+    ]);
+  }
+
+  function variantCard(v) {
+    return el('article', { class: 'variant', id: 'variant-' + slug(v.name) }, [
+      el('div', { class: 'badges' }, [el('span', { class: 'badge ind', text: 'Industry version · ' + v.industry })]),
+      el('h3', { text: v.name }),
+      el('div', { class: 'variant-cols' }, [
+        el('div', null, [el('p', { class: 'lib-sub', text: 'Searches for' }), list(v.searches)]),
+        el('div', null, [el('p', { class: 'lib-sub', text: 'Checks' }), list(v.checks)])
+      ]),
+      el('p', { class: 'out', text: 'Output: ' + v.output })
+    ]);
+  }
+
+  function deptChips() {
+    var d = DATA.agents.departments;
+    return [{ value: 'all', label: 'All departments' }].concat(d.map(function (x) { return { value: x.id, label: x.name }; }));
+  }
+
+  function pageCabinet() {
+    var data = DATA.agents, main = $('wwjlib-main'), q = $('wwjlib-q'), count = $('wwjlib-count');
+    var core = data.agents.filter(function (a) { return a.core; }).length;
+    stats([data.agents.length + ' agents', core + ' core · ' + (data.agents.length - core) + ' suggested', data.departments.length + ' departments']);
+    var dept = chips($('wwjlib-dept'), deptChips(), render);
+    var ind = chips($('wwjlib-ind'), [{ value: 'all', label: 'All industries' }].concat(
+      data.industries.filter(function (i) { return i !== 'Other service'; }).map(function (i) { return { value: i, label: i }; })), render);
+
+    function matches(a, term, i) {
+      if (i !== 'all' && [a.example.industry, a.useCase && a.useCase.industry, a.variant && a.variant.industry].indexOf(i) === -1) return false;
+      if (!term) return true;
+      return norm([a.name, a.job, a.skills.join(' '), a.inputs.join(' '), a.outputs.join(' '), a.tools.join(' '), a.example.text,
+        a.variant ? a.variant.searches.concat(a.variant.checks).join(' ') : ''].join(' ')).indexOf(term) !== -1;
+    }
+
+    function render() {
+      var term = norm(q.value.trim()), d = dept.get(), i = ind.get(), shown = 0;
+      main.textContent = '';
+      data.departments.forEach(function (dp) {
+        if (d !== 'all' && d !== dp.id) return;
+        var agents = data.agents.filter(function (a) { return a.dept === dp.id && matches(a, term, i); });
+        if (!agents.length) return;
+        shown += agents.length;
+        var sec = el('section', { class: 'lib-sec', id: 'd-' + dp.id }, [
+          el('div', { class: 'lib-sec-head' }, [el('h2', { text: dp.name }), el('p', { text: dp.tagline })])
+        ]);
+        [true, false].forEach(function (isCore) {
+          var group = agents.filter(function (a) { return !!a.core === isCore; });
+          if (!group.length) return;
+          if (!isCore) sec.appendChild(el('p', { class: 'lib-sub', text: 'Suggested extras' }));
+          var grid = el('div', { class: 'lib-grid' });
+          group.forEach(function (a) { grid.appendChild(agentCard(a)); if (a.variant) grid.appendChild(variantCard(a.variant)); });
+          sec.appendChild(grid);
+        });
+        main.appendChild(sec);
+      });
+      count.textContent = shown + ' of ' + data.agents.length + ' agents';
+      if (!shown) main.appendChild(el('p', { class: 'lib-empty', text: 'No agent matches. Clear the search or pick "All".' }));
+    }
+    q.addEventListener('input', render);
+    initTips();
+    render();
+    followHash(function () { q.value = ''; dept.reset(); ind.reset(); }, render);
+  }
+
+  /* ---------- page: use cases ---------- */
+  function caseCard(a) {
+    var u = a.useCase;
+    return el('article', { class: 'case', id: 'uc-' + a.id, 'data-dept': a.dept }, [
+      el('div', { class: 'badges' }, [badge(a), el('span', { class: 'badge ind', text: u.industry }), a.core ? null : el('span', { class: 'badge sug', text: 'Suggested' })]),
+      el('h3', { text: a.name }),
+      el('p', { class: 'scn', text: u.scenario }),
+      el('div', { class: 'ba' }, [
+        el('div', { class: 'bef' }, [el('h4', { text: 'Before' }), u.before]),
+        el('div', { class: 'aft' }, [el('h4', { text: 'After' }), u.after])
+      ]),
+      el('p', { class: 'benefit', text: u.benefit }),
+      el('div', { class: 'acts' }, [el('a', { class: 'btn btn-line btn-sm', href: URL_CABINET + '#' + a.id, text: 'See agent card →' })])
+    ]);
+  }
+
+  function pageCases() {
+    var data = DATA.agents, main = $('wwjlib-main'), q = $('wwjlib-q'), count = $('wwjlib-count');
+    var inds = {}, order = [];
+    data.agents.forEach(function (a) {
+      if (!a.useCase) return;
+      var k = a.useCase.industry;
+      if (!inds[k]) { inds[k] = 0; order.push(k); }
+      inds[k]++;
+    });
+    stats(order.map(function (k) { return inds[k] + ' ' + k; }));
+    var dept = chips($('wwjlib-dept'), deptChips(), render);
+    var ind = chips($('wwjlib-ind'), [{ value: 'all', label: 'All industries' }].concat(order.map(function (i) { return { value: i, label: i }; })), render);
+
+    function render() {
+      var term = norm(q.value.trim()), d = dept.get(), i = ind.get(), shown = 0;
+      main.textContent = '';
+      data.departments.forEach(function (dp) {
+        if (d !== 'all' && d !== dp.id) return;
+        var agents = data.agents.filter(function (a) {
+          if (a.dept !== dp.id || !a.useCase) return false;
+          if (i !== 'all' && a.useCase.industry !== i) return false;
+          var u = a.useCase;
+          return !term || norm([a.name, u.scenario, u.before, u.after, u.benefit].join(' ')).indexOf(term) !== -1;
+        });
+        if (!agents.length) return;
+        shown += agents.length;
+        main.appendChild(el('section', { class: 'lib-sec', id: 'd-' + dp.id }, [
+          el('div', { class: 'lib-sec-head' }, [el('h2', { text: dp.name }), el('p', { text: dp.tagline })]),
+          el('div', { class: 'lib-grid' }, agents.map(caseCard))
+        ]));
+      });
+      count.textContent = shown + (shown === 1 ? ' use case' : ' use cases');
+      if (!shown) main.appendChild(el('p', { class: 'lib-empty', text: 'No use case matches. Clear the search or pick "All".' }));
+    }
+    q.addEventListener('input', render);
+    render();
+    followHash(function () { q.value = ''; dept.reset(); ind.reset(); }, render);
+  }
+
+  if (PAGE === 'wiki') pageWiki();
+  else if (PAGE === 'cabinet') gate('Cabinet of Skills').then(pageCabinet);
+  else if (PAGE === 'use-cases') gate('Use Cases').then(pageCases);
+})();
+
+</script>
+<script>
+/* WWJ shared header menu + GA4/UTM tracking. Safe to include once per page. */
+(function () {
+  if (window.__wwjSite) return; window.__wwjSite = true;
+  var BOOKING = '/discovery-call-page';
+  var UTM_KEYS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_term', 'utm_content'];
+  var STORE = 'wwj_utm';
+
+  /* ---------- 1. Remember the visitor's original UTMs for this session ---------- */
+  function readStore() { try { return JSON.parse(sessionStorage.getItem(STORE) || '{}'); } catch (e) { return {}; } }
+  try {
+    var q = new URLSearchParams(location.search), found = {};
+    UTM_KEYS.forEach(function (k) { if (q.get(k)) found[k] = q.get(k); });
+    if (Object.keys(found).length) sessionStorage.setItem(STORE, JSON.stringify(found));
+  } catch (e) {}
+
+  /* ---------- 2. GA4 events (uses the site's gtag from systeme.io tracking code) ---------- */
+  function track(name, params) {
+    try {
+      if (typeof window.gtag === 'function') window.gtag('event', name, params);
+      else (window.dataLayer = window.dataLayer || []).push(['event', name, params]);
+    } catch (e) {}
+  }
+  var ctx = document.querySelector('[data-wwj-service]');
+  var pageService = ctx ? ctx.getAttribute('data-wwj-service') : (document.querySelector('[data-wwj-page]') || {getAttribute: function(){return null}}).getAttribute('data-wwj-page');
+  var pageBranch = ctx ? ctx.getAttribute('data-wwj-branch') : '';
+  if (ctx) track('view_service', { service: pageService, branch: pageBranch });
+
+  /* ---------- 3. Decorate booking links with the service that sent the visitor ---------- */
+  function decorate(a, service, placement) {
+    try {
+      var u = new URL(a.href, location.href);
+      if (u.pathname.replace(/\/$/, '') !== BOOKING) return;
+      if (service) u.searchParams.set('wwj_service', service);
+      if (placement) u.searchParams.set('wwj_cta', placement);
+      var utm = readStore();
+      UTM_KEYS.forEach(function (k) { if (utm[k] && !u.searchParams.get(k)) u.searchParams.set(k, utm[k]); });
+      a.href = u.toString();
+    } catch (e) {}
+  }
+  document.addEventListener('click', function (ev) {
+    var a = ev.target.closest && ev.target.closest('a[href]');
+    if (!a) return;
+    var service = a.getAttribute('data-wwj-target-service') || pageService || '';
+    var placement = a.getAttribute('data-wwj-cta');
+    var menu = a.getAttribute('data-wwj-menu');
+    if (placement) {
+      decorate(a, service, placement);
+      track('cta_click', { service: service, placement: placement, branch: a.getAttribute('data-wwj-branch') || pageBranch || '', link_url: a.href.split('?')[0] });
+    } else if (menu) {
+      track('menu_click', { menu: menu, service: a.getAttribute('data-wwj-target-service') || '', link_text: (a.textContent || '').trim().slice(0, 60), link_url: a.href.split('?')[0] });
+    } else {
+      decorate(a, service, 'inline');
+    }
+  }, true);
+
+  /* ---------- 4. Header: dropdowns + mobile menu ---------- */
+  var header = document.querySelector('.wwjh');
+  if (!header) return;
+
+  /* Pin the header only on the published page. Inside the systeme.io editor or dashboard
+     (any *.systeme.io host except the public jocel.systeme.io, or a /dashboard/ or editor path),
+     it stays in the page flow so it never covers Save/Publish. */
+  var host = location.hostname, p = /^https?:$/.test(location.protocol) ? location.pathname : '';
+  var inEditor = (/(^|\.)systeme\.io$/i.test(host) && !/^jocel\.systeme\.io$/i.test(host)) ||
+    /\/(dashboard|editor|page-editor|builder)(\/|$)/i.test(p) ||
+    (window.self !== window.top && /systeme\.io/i.test(document.referrer || ''));
+  if (!inEditor) header.classList.add('is-live');
+  var dds = [].slice.call(header.querySelectorAll('.wwjh-dd'));
+  function closeAll(except) {
+    dds.forEach(function (dd) {
+      if (dd === except) return;
+      dd.classList.remove('is-open');
+      var t = dd.querySelector('.wwjh-trigger'); if (t) t.setAttribute('aria-expanded', 'false');
+    });
+  }
+  dds.forEach(function (dd) {
+    var t = dd.querySelector('.wwjh-trigger'), timer;
+    function open() { clearTimeout(timer); closeAll(dd); dd.classList.add('is-open'); t.setAttribute('aria-expanded', 'true'); }
+    function close() { dd.classList.remove('is-open'); t.setAttribute('aria-expanded', 'false'); }
+    var hoverAt = 0;
+    t.addEventListener('click', function (e) {
+      e.preventDefault();
+      if (dd.classList.contains('is-open') && Date.now() - hoverAt > 600) close(); else open();
+    });
+    var canHover = window.matchMedia && window.matchMedia('(hover:hover)').matches;
+    if (canHover) {
+      dd.addEventListener('mouseenter', function () { if (!dd.classList.contains('is-open')) hoverAt = Date.now(); open(); });
+      dd.addEventListener('mouseleave', function () { timer = setTimeout(close, 180); });
+    }
+    dd.addEventListener('keydown', function (e) { if (e.key === 'Escape') { close(); t.focus(); } });
+    dd.addEventListener('focusout', function (e) { if (!dd.contains(e.relatedTarget)) close(); });
+  });
+  document.addEventListener('click', function (e) { if (!header.contains(e.target)) closeAll(); });
+
+  var burger = header.querySelector('.wwjh-burger'), mobile = header.querySelector('.wwjh-mobile');
+  if (burger && mobile) {
+    burger.addEventListener('click', function () {
+      var on = !mobile.classList.contains('is-open');
+      mobile.classList.toggle('is-open', on); burger.setAttribute('aria-expanded', String(on));
+    });
+    [].slice.call(mobile.querySelectorAll('.wwjh-acc>button')).forEach(function (b) {
+      b.addEventListener('click', function () {
+        var acc = b.parentElement, on = !acc.classList.contains('is-open');
+        acc.classList.toggle('is-open', on); b.setAttribute('aria-expanded', String(on));
+      });
+    });
+  }
+})();
+
+</script>

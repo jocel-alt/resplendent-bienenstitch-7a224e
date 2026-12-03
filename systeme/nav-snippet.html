@@ -1,0 +1,59 @@
+<!--
+  ADD "AI Wiki" TO THE MENU OF YOUR EXISTING SYSTEME.IO PAGES
+  ===========================================================
+  Each page keeps its own copy of the menu inside its Raw HTML block, so you edit every page once.
+  In the Raw HTML box: press Ctrl+F (Cmd+F on Mac), find the line in "FIND", then paste the "ADD AFTER IT" line
+  straight after it. Do not change anything else. Save, then publish.
+
+  Only the public Wiki goes in the menu. Cabinet and Use Cases stay out of the menu because they are private.
+
+
+  PART A: pages with the standard header (Service map, Services, Systems Audit, every service page, Blog, ...)
+  -----------------------------------------------------------------------------------------------------------
+  These pages have 3 spots to change.
+
+  A1. Desktop menu
+  FIND:
+      <a class="wwjh-link" href="https://www.workwithjocel.com/blog" data-wwj-menu="header">Blog</a>
+  ADD AFTER IT (new line):
+-->
+<a class="wwjh-link" href="https://www.workwithjocel.com/wiki" data-wwj-menu="header">AI Wiki</a>
+<!--
+
+  A2. Phone menu
+  FIND:
+      <a class="wwjh-m-link" href="https://www.workwithjocel.com/blog" data-wwj-menu="mobile_menu">Blog</a>
+  ADD AFTER IT (new line):
+-->
+<a class="wwjh-m-link" href="https://www.workwithjocel.com/wiki" data-wwj-menu="mobile_menu">AI Wiki</a>
+<!--
+
+  A3. Footer, "Explore" column
+  FIND:
+      <a href="https://www.workwithjocel.com/blog" data-wwj-menu="footer">Blog</a></nav>
+  CHANGE IT TO (the new link goes in before </nav>):
+-->
+<a href="https://www.workwithjocel.com/blog" data-wwj-menu="footer">Blog</a><a href="https://www.workwithjocel.com/wiki" data-wwj-menu="footer">AI Wiki</a></nav>
+<!--
+
+
+  PART B: the HOME page (it has its own, different menu)
+  ------------------------------------------------------
+  B1. Top menu (same menu on desktop and phone)
+  FIND:
+      <a href="#portfolio">Portfolio</a>
+  ADD AFTER IT (new line):
+-->
+<a href="https://www.workwithjocel.com/wiki">AI Wiki</a>
+<!--
+
+  B2. Footer, "Explore" column
+  FIND:
+      <p style="margin:0 0 6px"><a href="https://www.workwithjocel.com/blog">Blog</a></p>
+  ADD AFTER IT (new line):
+-->
+<p style="margin:0 0 6px"><a href="https://www.workwithjocel.com/wiki">AI Wiki</a></p>
+<!--
+
+  If a page has no match for a FIND line, it uses another menu. Skip it and tell Claude the page name.
+-->
