@@ -55,5 +55,27 @@
 <p style="margin:0 0 6px"><a href="https://www.workwithjocel.com/wiki">AI Wiki</a></p>
 <!--
 
+
+
+  PART C: ALIGNMENT FIX for the Service map + the 13 service pages
+  ------------------------------------------------------------------
+  Pages: service-map, lead-capture-widget, rss-to-social-automation, local-content-calendar, systems-audit,
+  deliverability-dns-fix, speed-to-lead-automation, crm-pipeline-build, ai-sms-agent, ai-voice-agent,
+  review-engine, database-reactivation, email-sms-campaigns, reporting-dashboard.
+
+  Problem: the Raw HTML block on these pages is set to "center" in systeme.io, so headlines and paragraphs
+  are centered while the buttons, cards and proof line are left-aligned. They do not line up.
+  Do this in the same editing session as Part A, so you open each page only once.
+
+  C1. FIND (near the top, there is only one):
+      <style>
+  ADD AFTER IT (new line):
+-->
+.wwj-svc,.wwj-map{text-align:left}
+<!--
+  Result: every headline, paragraph, button and card starts on the same left edge, like the home page.
+  Parts that are meant to be centered (step icons, chips) stay centered.
+
+
   If a page has no match for a FIND line, it uses another menu. Skip it and tell Claude the page name.
 -->
