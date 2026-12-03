@@ -1,0 +1,74 @@
+{
+  "groups": [
+    { "id": "ai-basics", "name": "AI basics" },
+    { "id": "claude", "name": "Claude" },
+    { "id": "agents", "name": "Agents" },
+    { "id": "prompts", "name": "Prompts" },
+    { "id": "process", "name": "Process & frameworks" },
+    { "id": "automation", "name": "Automation" },
+    { "id": "marketing", "name": "Marketing terms" },
+    { "id": "crm", "name": "CRM terms" }
+  ],
+  "terms": [
+    { "term": "LLM", "group": "ai-basics", "def": "Large language model. The AI engine that reads and writes text by predicting the next words. Claude and ChatGPT are LLMs.", "example": "You ask for a follow-up email, the LLM writes it.", "related": ["Token", "Context window", "Hallucination"] },
+    { "term": "Generative AI", "group": "ai-basics", "def": "AI that creates new content (text, images, audio, video) instead of only sorting or predicting numbers.", "example": "Writing ad copy or making an ad image from a short brief.", "related": ["LLM"] },
+    { "term": "Token", "group": "ai-basics", "def": "The small piece of text an AI model reads and writes, roughly three quarters of a word. Usage limits and pricing are counted in tokens.", "example": "A 750-word article is about 1,000 tokens.", "related": ["LLM", "Context window"] },
+    { "term": "Context window", "group": "ai-basics", "def": "How much text the AI can keep in mind at once: your instructions, files and the conversation so far. Anything outside it is not seen.", "example": "A very long chat can push early instructions out, so the AI 'forgets' them.", "related": ["Token", "Memory"] },
+    { "term": "Hallucination", "group": "ai-basics", "def": "When AI states something false with confidence, such as a made-up price, fact or source.", "example": "An agent quotes a service price that the business never set.", "related": ["Guardrails", "QA checklist", "Human-in-the-loop"] },
+
+    { "term": "Claude", "group": "claude", "def": "Anthropic's AI assistant and family of models. It can write, analyse, code and use tools.", "example": "Drafting an SOP from a voice note.", "related": ["LLM", "Claude Code", "MCP"] },
+    { "term": "Claude Projects", "group": "claude", "def": "A workspace in Claude that keeps instructions and files together, so every chat in it starts with the same background.", "example": "One project per client, holding their brand guide and offers.", "related": ["System prompt", "Context window"] },
+    { "term": "Claude Skills", "group": "claude", "def": "Packaged instructions (and sometimes scripts) that Claude loads when a task needs them, so it does that task the same way every time.", "example": "A 'brand voice' skill that every email draft follows.", "related": ["SOP", "System prompt"] },
+    { "term": "Artifacts", "group": "claude", "def": "Things Claude makes that open in their own window: documents, web pages, diagrams or small apps you can share.", "example": "A one-page client report you can send as a link.", "related": ["Claude"] },
+    { "term": "MCP", "group": "claude", "def": "Model Context Protocol. An open standard that lets AI apps connect to other tools and data, such as a CRM, Gmail or a database.", "example": "Claude reads new leads from the CRM through an MCP connector.", "related": ["Connector", "API", "Tool"] },
+    { "term": "Connector", "group": "claude", "def": "A ready-made link between Claude and another app (Gmail, Google Drive, Notion...), often built on MCP.", "example": "Turn on the Google Calendar connector so Claude can check free times.", "related": ["MCP", "API"] },
+    { "term": "Claude Code", "group": "claude", "def": "Claude as a coding agent. It reads files, runs commands and builds or fixes software and websites.", "example": "Building this wiki page.", "related": ["AI agent"] },
+
+    { "term": "AI agent", "group": "agents", "def": "An AI that works toward a goal on its own: it plans steps, uses tools and checks results, instead of answering one question.", "example": "A Lead Qualification agent that asks questions, scores the lead and books a call.", "related": ["Tool", "Orchestration", "Human-in-the-loop"] },
+    { "term": "Tool", "group": "agents", "def": "An action an agent is allowed to take, such as search the web, send an email or update a CRM contact.", "example": "'Create contact' is a tool the agent can call.", "related": ["AI agent", "API", "MCP"] },
+    { "term": "Sub-agent", "group": "agents", "def": "A smaller agent that a main agent hands one part of the job to.", "example": "A research sub-agent collects competitor prices for the strategy agent.", "related": ["Orchestration", "AI agent"] },
+    { "term": "Memory", "group": "agents", "def": "Information an agent keeps between conversations, such as client preferences or past decisions.", "example": "The agent remembers that a client only serves one county.", "related": ["Context window"] },
+    { "term": "Orchestration", "group": "agents", "def": "Coordinating several agents or steps so the work happens in the right order and passes cleanly between them.", "example": "Acquisition, then qualification, then the CRM follow-up, in one flow.", "related": ["Sub-agent", "Workflow", "Handoff"] },
+    { "term": "Human-in-the-loop", "group": "agents", "def": "A step where a person checks or approves before the agent continues.", "example": "The agent drafts the quote; the owner approves it before it is sent.", "related": ["Guardrails", "QA checklist"] },
+
+    { "term": "Prompt", "group": "prompts", "def": "The instruction you give an AI. Clear goal, context and format give better results.", "example": "'Write 3 Facebook ad hooks for an HVAC tune-up offer, under 10 words each.'", "related": ["System prompt", "Few-shot prompting"] },
+    { "term": "System prompt", "group": "prompts", "def": "The standing instructions an AI or agent always follows: its role, rules, tone and limits.", "example": "'You are the booking assistant for a plumbing company. Never quote prices.'", "related": ["Prompt", "Guardrails"] },
+    { "term": "Few-shot prompting", "group": "prompts", "def": "Showing the AI a few examples of what good looks like before asking for the real task.", "example": "Paste 3 winning ad captions, then ask for 5 more in the same style.", "related": ["Prompt"] },
+    { "term": "Prompt chaining", "group": "prompts", "def": "Splitting a big task into steps, where each answer feeds the next prompt.", "example": "Step 1: research competitors. Step 2: find gaps. Step 3: write positioning.", "related": ["Workflow", "Orchestration"] },
+    { "term": "Guardrails", "group": "prompts", "def": "Rules and checks that stop an agent from doing or saying what it should not.", "example": "The agent must hand pricing questions to a human.", "related": ["System prompt", "Human-in-the-loop", "Hallucination"] },
+
+    { "term": "SOP", "group": "process", "def": "Standard operating procedure. Written steps for doing a task the same way every time. A good SOP is often the first draft of an agent.", "example": "'How we follow up on a quote' in 6 steps.", "related": ["Workflow", "Claude Skills"] },
+    { "term": "Workflow", "group": "process", "def": "The full series of steps from start to finish for one job, including who or what does each step.", "example": "New lead, then qualify, then book, then remind, then show up.", "related": ["SOP", "Trigger", "Orchestration"] },
+    { "term": "QA checklist", "group": "process", "def": "A list of checks to test an agent or automation before and after it goes live.", "example": "Does it answer after hours? Does it refuse to quote prices?", "related": ["Human-in-the-loop", "Hallucination"] },
+    { "term": "Handoff", "group": "process", "def": "The point where work passes from one agent, tool or person to the next.", "example": "Marketing hands a qualified lead to the CRM, and Operations takes over.", "related": ["Orchestration", "Pipeline"] },
+    { "term": "KPI", "group": "process", "def": "Key performance indicator. A number that shows if something is working.", "example": "Calls booked per week, cost per lead.", "related": ["CPL", "ROAS"] },
+
+    { "term": "Trigger", "group": "automation", "def": "The event that starts an automation.", "example": "'New form submitted' or 'Tag added: hot lead'.", "related": ["Action", "Webhook", "Workflow"] },
+    { "term": "Action", "group": "automation", "def": "What the automation does after the trigger.", "example": "Send an SMS, create a task, move a pipeline stage.", "related": ["Trigger"] },
+    { "term": "Webhook", "group": "automation", "def": "A message one app sends to another the moment something happens, so the second app can react right away.", "example": "The booking tool sends a webhook to Make when a call is booked.", "related": ["Trigger", "API"] },
+    { "term": "API", "group": "automation", "def": "Application programming interface. The 'door' software uses to talk to other software: read data or take actions.", "example": "An agent uses the CRM's API to add a contact.", "related": ["Webhook", "MCP", "Tool"] },
+    { "term": "Make scenario", "group": "automation", "def": "An automation built in Make.com: a visual chain of a trigger and actions across apps.", "example": "Form, then Google Sheet, then Slack alert.", "related": ["Zap", "Trigger", "Action"] },
+    { "term": "Zap", "group": "automation", "def": "An automation built in Zapier: a trigger plus one or more actions.", "example": "New Facebook lead, then add to CRM.", "related": ["Make scenario", "Trigger"] },
+
+    { "term": "ICP", "group": "marketing", "def": "Ideal customer profile. A clear description of the client who fits best and buys most easily.", "example": "Homeowners within 20 miles, houses over 10 years old, AC older than 8 years.", "related": ["Lead scoring", "Segment"] },
+    { "term": "Lead magnet", "group": "marketing", "def": "Something free and useful offered in exchange for contact details.", "example": "'5 signs your water heater is about to fail' checklist.", "related": ["Opt-in", "Funnel"] },
+    { "term": "Hook", "group": "marketing", "def": "The first line or first seconds of an ad or post. Its job is to stop the scroll.", "example": "'Burst pipe at 2am? We answer.'", "related": ["Ad fatigue", "A/B test"] },
+    { "term": "Lead scoring", "group": "marketing", "def": "Giving each lead points for fit and readiness so the best ones get called first.", "example": "In the service area +10, needs help this week +20.", "related": ["ICP", "Tag"] },
+    { "term": "CPL", "group": "marketing", "def": "Cost per lead. Ad spend divided by the number of leads.", "example": "$600 spent and 40 leads = $15 CPL.", "related": ["ROAS", "KPI"] },
+    { "term": "CTR", "group": "marketing", "def": "Click-through rate. The share of people who saw an ad and clicked it.", "example": "20 clicks from 1,000 views = 2% CTR.", "related": ["Hook", "Ad fatigue"] },
+    { "term": "ROAS", "group": "marketing", "def": "Return on ad spend. Revenue earned for every dollar spent on ads.", "example": "$5,000 of jobs from $1,000 of ads = 5x ROAS.", "related": ["CPL", "KPI"] },
+    { "term": "A/B test", "group": "marketing", "def": "Running two versions (of an ad, email or page) to see which one performs better.", "example": "Two hooks, same image, same budget, for one week.", "related": ["Hook", "CTR"] },
+    { "term": "Ad fatigue", "group": "marketing", "def": "When people have seen an ad too often, so results drop and costs rise.", "example": "CTR falls week after week while CPL climbs.", "related": ["CTR", "Hook"] },
+    { "term": "Meta Ad Library", "group": "marketing", "def": "Meta's free public search of the ads currently running on Facebook and Instagram.", "example": "Check which offers local HVAC competitors are advertising.", "related": ["Hook"] },
+
+    { "term": "CRM", "group": "crm", "def": "Customer relationship management. The system that stores contacts, conversations, deals and automations.", "example": "Systeme.io, GoHighLevel, HubSpot.", "related": ["Pipeline", "Tag", "Segment"] },
+    { "term": "Pipeline", "group": "crm", "def": "The stages a lead moves through until they buy or say no.", "example": "New lead, then qualified, then quote sent, then won or lost.", "related": ["CRM", "Handoff"] },
+    { "term": "Tag", "group": "crm", "def": "A label on a contact that you can filter by and use to start automations.", "example": "'hot-lead', 'water-heater', 'past-client'.", "related": ["Segment", "Trigger"] },
+    { "term": "Segment", "group": "crm", "def": "A group of contacts that share something, used to send the right message to the right people.", "example": "All past clients who had an AC tune-up last spring.", "related": ["Tag", "Sequence"] },
+    { "term": "Sequence", "group": "crm", "def": "A series of emails or texts sent automatically over days or weeks.", "example": "A 5-email welcome series after someone downloads a guide.", "related": ["Segment", "Opt-in"] },
+    { "term": "Opt-in", "group": "crm", "def": "When someone gives permission to be contacted, usually by filling in a form.", "example": "Entering an email to get the free checklist.", "related": ["Lead magnet", "Funnel"] },
+    { "term": "Funnel", "group": "crm", "def": "The set of pages and steps that turn a visitor into a lead, then a client.", "example": "Ad, then landing page, then booking form, then thank-you page.", "related": ["Opt-in", "Lead magnet"] },
+    { "term": "Speed to lead", "group": "crm", "def": "How fast a business answers a new lead. Faster replies usually win more jobs.", "example": "A text goes out within 60 seconds of a form being sent.", "related": ["Missed-call text-back"] },
+    { "term": "Missed-call text-back", "group": "crm", "def": "An automation that texts a caller right away when their call is not answered.", "example": "'Sorry we missed you! What can we help with?'", "related": ["Speed to lead", "Trigger"] }
+  ]
+}

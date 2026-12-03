@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Use Cases · AI Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="library/library.css">
+</head>
+<body class="locked">
+
+<div class="lib-page">
+  <nav class="lib-nav" aria-label="Main">
+    <a href="index.html" class="lib-brand">AI Library</a>
+    <button class="lib-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="lib-links">
+      <a href="wiki.html">Wiki</a>
+      <a href="cabinet.html">Cabinet of Skills</a>
+      <a href="use-cases.html" aria-current="page">Use Cases</a>
+      <a href="index.html">Website</a>
+    </div>
+  </nav>
+
+  <header class="lib-hero">
+    <div class="lib-hero-in">
+      <p class="lib-eyebrow">AI Library · Private</p>
+      <h1>Use <em>Cases</em></h1>
+      <p>One real-world example for every agent in the Cabinet: the problem, before and after, and how it helps the business. Filter by industry to prepare for a client call.</p>
+      <div class="lib-stats" id="stats"></div>
+    </div>
+  </header>
+
+  <div class="lib-toolbar">
+    <div class="lib-toolbar-in">
+      <label class="lib-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search problems and benefits…" aria-label="Search use cases">
+      </label>
+      <div class="lib-chips" id="dept" role="group" aria-label="Department"></div>
+      <div class="lib-chips" id="ind" role="group" aria-label="Industry"></div>
+      <span class="lib-count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main class="lib-main" id="main">
+    <p class="lib-empty">Loading use cases…</p>
+  </main>
+
+  <footer class="lib-foot">
+    <div class="lib-foot-in">
+      <span>AI Library · Use Cases (private)</span>
+      <span><a href="wiki.html">Wiki</a> · <a href="cabinet.html">Cabinet of Skills</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="library/library.js"></script>
+<script>
+(function () {
+  var L = window.AILib;
+  L.initNav();
+
+  var main = document.getElementById('main');
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var data, getDept, getInd;
+
+  function caseCard(a) {
+    var u = a.useCase;
+    return L.el('article', { class: 'case', id: 'uc-' + a.id, 'data-dept': a.dept }, [
+      L.el('div', { class: 'badges' }, [
+        L.el('span', { class: 'badge ' + (a.dept === 'marketing' ? 'mkt' : 'ops'), text: a.dept === 'marketing' ? 'Marketing' : 'Operations' }),
+        L.el('span', { class: 'badge ind', text: u.industry }),
+        a.core ? null : L.el('span', { class: 'badge sug', text: 'Suggested' })
+      ]),
+      L.el('div', { class: 'case-head' }, [L.el('h3', { text: a.name })]),
+      L.el('p', { class: 'scenario', text: u.scenario }),
+      L.el('div', { class: 'ba' }, [
+        L.el('div', { class: 'before' }, [L.el('h4', { text: 'Before' }), u.before]),
+        L.el('div', { class: 'after' }, [L.el('h4', { text: 'After' }), u.after])
+      ]),
+      L.el('p', { class: 'benefit', text: u.benefit }),
+      L.el('div', { class: 'agent-actions' }, [L.el('a', { class: 'btn', href: 'cabinet.html#' + a.id, text: 'See agent card →' })])
+    ]);
+  }
+
+  function render() {
+    var term = L.norm(q.value.trim()), dept = getDept(), ind = getInd();
+    main.textContent = '';
+    var shown = 0;
+    data.departments.forEach(function (d) {
+      if (dept !== 'all' && dept !== d.id) return;
+      var agents = data.agents.filter(function (a) {
+        if (a.dept !== d.id || !a.useCase) return false;
+        if (ind !== 'all' && a.useCase.industry !== ind) return false;
+        if (!term) return true;
+        var u = a.useCase;
+        return L.norm([a.name, u.scenario, u.before, u.after, u.benefit].join(' ')).indexOf(term) !== -1;
+      });
+      if (!agents.length) return;
+      shown += agents.length;
+      var grid = L.el('div', { class: 'lib-grid' });
+      agents.forEach(function (a) { grid.appendChild(caseCard(a)); });
+      main.appendChild(L.el('section', { class: 'lib-section' }, [
+        L.el('div', { class: 'lib-section-head' }, [L.el('h2', { text: d.name }), L.el('p', { text: d.tagline })]),
+        grid
+      ]));
+    });
+    count.textContent = shown + ' use cases';
+    if (!shown) main.appendChild(L.el('p', { class: 'lib-empty', text: 'No use case matches. Clear the search or pick "All".' }));
+  }
+
+  L.gate().then(function () {
+    return L.load('library/data/agents.json');
+  }).then(function (res) {
+    data = res;
+    var inds = {};
+    data.agents.forEach(function (a) { if (a.useCase) inds[a.useCase.industry] = (inds[a.useCase.industry] || 0) + 1; });
+    document.getElementById('stats').append.apply(document.getElementById('stats'), Object.keys(inds).map(function (k) {
+      return L.el('span', null, [L.el('b', { text: String(inds[k]) }), ' ' + k]);
+    }));
+    getDept = L.chips(document.getElementById('dept'),
+      [{ value: 'all', label: 'All departments' }].concat(data.departments.map(function (d) { return { value: d.id, label: d.name }; })), render);
+    getInd = L.chips(document.getElementById('ind'),
+      [{ value: 'all', label: 'All industries' }].concat(Object.keys(inds).map(function (i) { return { value: i, label: i }; })), render);
+    q.addEventListener('input', render);
+    render();
+    L.scrollToHash();
+  }).catch(function () {
+    main.textContent = '';
+    main.appendChild(L.el('p', { class: 'lib-empty', text: 'The use cases could not load. Refresh the page to try again.' }));
+  });
+})();
+</script>
+</body>
+</html>

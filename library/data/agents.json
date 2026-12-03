@@ -1,0 +1,225 @@
+{
+  "departments": [
+    { "id": "marketing", "name": "Marketing", "tagline": "Getting leads and clients in" },
+    { "id": "operations", "name": "Operations", "tagline": "What happens inside the CRM" }
+  ],
+  "industries": ["Plumbing", "HVAC", "Coaches", "Other service"],
+  "agents": [
+    {
+      "id": "acquisition", "dept": "marketing", "core": true,
+      "name": "Acquisition Agent", "job": "Finds and attracts new leads",
+      "skills": ["Define the target audience (ICP)", "Find lead sources: Google Maps, directories, Facebook groups, LinkedIn", "Build lead lists", "Enrich contact info", "Check lead fit", "Draft first outreach", "Track which channel brings leads"],
+      "inputs": ["Offer", "Service area", "Ideal client", "Budget"],
+      "outputs": ["ICP profile", "Lead list", "Outreach drafts", "Channel shortlist"],
+      "tools": ["Google Maps", "Apollo", "Clay", "CRM"],
+      "example": { "industry": "Plumbing", "text": "Finds property managers within 20 miles who look after older buildings." },
+      "wiki": ["ICP", "Lead scoring", "CRM"],
+      "useCase": { "industry": "Plumbing", "scenario": "A plumber gets work only from word of mouth and has slow months.", "before": "The owner has no list of who to contact, and outreach happens only when work is slow.", "after": "Every week the agent delivers a fresh list of property managers and drafts the first message for each one.", "benefit": "A steady flow of commercial leads, without the owner spending evenings researching." }
+    },
+    {
+      "id": "qualification", "dept": "marketing", "core": true,
+      "name": "Lead Qualification Agent", "job": "Decides who is worth a call",
+      "skills": ["Ask qualifying questions: budget, need, timing, decision maker", "Check the service area", "Score each lead", "Flag spam and duplicates", "Tag hot / warm / cold", "Book calls for hot leads"],
+      "inputs": ["Form answers", "Chat or call notes", "Scoring rules"],
+      "outputs": ["Lead score", "Tag", "Short summary", "Routed to CRM or nurture"],
+      "tools": ["CRM forms", "Chatbot", "Calendar booking"],
+      "example": { "industry": "HVAC", "text": "\"Is your AC down right now?\" Yes + inside the service area = hot, booked the same day." },
+      "wiki": ["Lead scoring", "ICP", "Tag", "Handoff"],
+      "useCase": { "industry": "HVAC", "scenario": "Summer ads bring in lots of form fills, but many are out of area or just price shopping.", "before": "The office calls every lead in order, and urgent jobs wait behind tyre-kickers.", "after": "The agent asks 4 questions, scores each lead and books hot ones straight into the calendar.", "benefit": "The team only calls ready buyers, and emergency jobs are booked first." }
+    },
+    {
+      "id": "ads", "dept": "marketing", "core": true,
+      "name": "Ads Agent", "job": "Runs and watches paid ads",
+      "skills": ["Pick target audiences", "Structure campaigns and ad sets", "Write ad copy", "Set and pace the budget", "Track CPL, CTR, ROAS", "Spot ad fatigue", "Suggest A/B tests", "Recommend pause or scale"],
+      "inputs": ["Offer", "Budget", "Area", "Creatives", "Past ad data"],
+      "outputs": ["Campaign plan", "Ad copy", "Audience setup", "Weekly report", "Pause / scale list"],
+      "tools": ["Meta Ads Manager", "Google Ads", "TikTok Ads"],
+      "example": { "industry": "Coaches", "text": "Runs webinar ads and pauses any ad above $15 per lead." },
+      "wiki": ["CPL", "CTR", "ROAS", "Ad fatigue", "A/B test"],
+      "useCase": { "industry": "Coaches", "scenario": "A coach spends on Facebook ads but can't tell which ads bring sign-ups.", "before": "Ads run for weeks untouched and the budget leaks into ads that stopped working.", "after": "The agent checks results every week, pauses costly ads and moves budget to the winners.", "benefit": "A lower cost per lead from the same budget, and a clear weekly report." }
+    },
+    {
+      "id": "creative", "dept": "marketing", "core": true,
+      "name": "Creative Agent", "job": "Makes the ad and content assets",
+      "skills": ["Find hooks and angles from customer pains", "Write copy variations", "Write short-video scripts", "Write image and video briefs", "Check the brand voice", "Resize for each platform"],
+      "inputs": ["Offer", "Audience pains", "Brand kit", "Past winning ads"],
+      "outputs": ["Hook list", "Scripts", "Creative briefs", "Ad variations"],
+      "tools": ["Claude", "Canva", "CapCut"],
+      "example": { "industry": "Plumbing", "text": "\"Burst pipe at 2am? We answer.\" 3 hooks and 3 images to test." },
+      "wiki": ["Hook", "A/B test", "Ad fatigue"],
+      "useCase": { "industry": "Plumbing", "scenario": "The same two ads have run for months and results are dropping.", "before": "New creatives are only made when someone finds time, so ads go stale.", "after": "The agent turns customer complaints and reviews into fresh hooks, scripts and image briefs each month.", "benefit": "New ads ready to test every month, without hiring a designer for every round." }
+    },
+    {
+      "id": "strategy", "dept": "marketing", "core": true,
+      "name": "Strategy Agent", "job": "Decides where to focus",
+      "skills": ["Audit current marketing", "Set goals and KPIs", "Pick channels", "Shape the offer", "Split the budget", "Write a 90-day plan"],
+      "inputs": ["Goals", "Current numbers", "Budget", "Competitor report"],
+      "outputs": ["Marketing plan", "KPI targets", "Channel mix"],
+      "tools": ["Claude", "Google Sheets", "Ad and CRM reports"],
+      "example": { "industry": "HVAC", "text": "Sell maintenance plans before summer, raise ad spend in peak season." },
+      "wiki": ["KPI", "ICP", "ROAS"],
+      "useCase": { "industry": "HVAC", "scenario": "An HVAC company is fully booked in July and quiet in spring.", "before": "Marketing is reactive: ads go on when it's quiet, and off when it's busy.", "after": "The agent builds a 90-day plan: maintenance-plan offers in spring, emergency ads in peak season.", "benefit": "Steadier revenue across the year and a budget that follows the seasons." }
+    },
+    {
+      "id": "manager", "dept": "marketing", "core": true,
+      "name": "Marketing Manager Agent", "job": "Keeps the plan moving",
+      "skills": ["Run the content calendar", "Send task reminders", "Weekly KPI report", "Flag what's working and what's not", "Write the next-step list"],
+      "inputs": ["Calendar", "Ad numbers", "CRM numbers"],
+      "outputs": ["Weekly report", "Updated calendar", "Action list"],
+      "tools": ["Notion or ClickUp", "Google Sheets", "Slack"],
+      "example": { "industry": "Coaches", "text": "Monday report: leads, calls booked, cost per call." },
+      "wiki": ["KPI", "CPL"],
+      "useCase": { "industry": "Coaches", "scenario": "A coach has a plan but loses track of posts, launches and numbers.", "before": "Tasks slip and nobody looks at the numbers until the end of the month.", "after": "Every Monday the agent sends one report with the numbers, what worked and this week's 3 actions.", "benefit": "The plan actually happens, and problems are caught in days, not months." }
+    },
+    {
+      "id": "competitor", "dept": "marketing", "core": true,
+      "name": "Competitor & Industry Agent", "job": "Studies who else sells the same thing",
+      "skills": ["Find competitors: same industry, service and area", "Compare services and prices", "Read their reviews: what customers love or hate", "Check their ads (Meta Ad Library)", "Find website and SEO gaps", "Track industry trends and busy seasons"],
+      "inputs": ["Industry", "Services", "Service area", "Client website"],
+      "outputs": ["Competitor table", "Gaps and opportunities", "Positioning angles"],
+      "tools": ["Google Maps", "Meta Ad Library", "Google search", "Review sites"],
+      "example": { "industry": "HVAC", "text": "See the HVAC version below." },
+      "variant": {
+        "name": "HVAC Competitor Agent", "industry": "HVAC",
+        "searches": ["HVAC companies within 25 miles", "Same services: AC repair, furnace install, maintenance plans", "Google Maps top 10 for \"AC repair near me\""],
+        "checks": ["Prices and specials (e.g. a $79 tune-up)", "Reviews: slow response? no-shows?", "Active Facebook ads and offers", "24/7 service, financing, warranties"],
+        "output": "A table of 10 competitors + 3 ways the client can stand out"
+      },
+      "wiki": ["Meta Ad Library", "ICP"],
+      "useCase": { "industry": "HVAC", "scenario": "A new HVAC client asks why competitors get more calls.", "before": "Competitor research is a few random Google searches, done once.", "after": "The agent builds a table of the top 10 local competitors: services, prices, reviews and ads.", "benefit": "Clear angles to stand out (for example faster response or financing), backed by what customers complain about." }
+    },
+    {
+      "id": "reviews", "dept": "marketing", "core": false,
+      "name": "Reviews & Reputation Agent", "job": "Builds trust that brings more leads",
+      "skills": ["Ask happy clients for reviews", "Draft replies to every review", "Flag bad reviews fast"],
+      "inputs": ["Finished jobs", "Review links"],
+      "outputs": ["Review requests", "Reply drafts", "Alerts"],
+      "tools": ["Google Business Profile", "CRM", "SMS"],
+      "example": { "industry": "Plumbing", "text": "Texts a review link 1 day after each finished job." },
+      "wiki": ["Trigger", "Sequence"],
+      "useCase": { "industry": "Plumbing", "scenario": "Happy customers rarely leave reviews on their own.", "before": "The business has few, old reviews and replies to none of them.", "after": "Every finished job triggers a review request, and every new review gets a reply draft.", "benefit": "More recent reviews, which helps win the call when people compare companies." }
+    },
+    {
+      "id": "local-seo", "dept": "marketing", "core": false,
+      "name": "Local SEO / Google Business Profile Agent", "job": "Gets the client found on Google Maps",
+      "skills": ["Keep the listing updated", "Post weekly updates and photos", "Answer Q&A", "Use local keywords"],
+      "inputs": ["Services", "Area", "Photos"],
+      "outputs": ["Posts", "Updated listing", "Keyword list"],
+      "tools": ["Google Business Profile"],
+      "example": { "industry": "HVAC", "text": "Weekly post with a job photo and the town name." },
+      "wiki": ["ICP"],
+      "useCase": { "industry": "HVAC", "scenario": "The listing was set up years ago and never touched.", "before": "Old hours, few photos, no posts.", "after": "The agent keeps details current and posts weekly with real job photos.", "benefit": "A more active listing that gives searchers more reasons to call." }
+    },
+    {
+      "id": "content", "dept": "marketing", "core": false,
+      "name": "Content & Social Agent", "job": "Turns the strategy into posts",
+      "skills": ["Plan the posting calendar", "Draft posts and captions", "Turn one idea into many posts"],
+      "inputs": ["Strategy", "Offers", "Client wins"],
+      "outputs": ["Post drafts", "Calendar"],
+      "tools": ["Canva", "Meta Business Suite", "Claude"],
+      "example": { "industry": "Coaches", "text": "One client win becomes a carousel, a reel script and an email." },
+      "wiki": ["Hook"],
+      "useCase": { "industry": "Coaches", "scenario": "A coach knows they should post but never has time.", "before": "Posts happen in bursts, then nothing for weeks.", "after": "The agent drafts a month of posts from the strategy, ready to review in one sitting.", "benefit": "Consistent posting with one review session per month." }
+    },
+
+    {
+      "id": "contacts", "dept": "operations", "core": true,
+      "name": "Contact Manager Agent", "job": "Keeps the contact list clean",
+      "skills": ["Remove duplicates", "Add tags, build segments", "Fill missing fields", "Flag bad emails and phones", "Keep the lead source on every contact"],
+      "inputs": ["Contact list", "Tag rules"],
+      "outputs": ["Clean list", "Segments", "Data report"],
+      "tools": ["CRM", "Google Sheets"],
+      "example": { "industry": "Plumbing", "text": "Tags contacts by job type: drain, water heater, emergency." },
+      "wiki": ["Tag", "Segment", "CRM"],
+      "useCase": { "industry": "Plumbing", "scenario": "Years of contacts sit in the CRM with no tags and many duplicates.", "before": "Emails go to everyone, so they feel irrelevant and bounce.", "after": "The agent cleans the list and tags each contact by job type and last service date.", "benefit": "Targeted offers to the right people (for example water-heater owners), and fewer bounces." }
+    },
+    {
+      "id": "pipeline", "dept": "operations", "core": true,
+      "name": "Pipeline Agent (lead → client)", "job": "Moves every lead to a yes or a no",
+      "skills": ["Move deals to the right stage", "Create follow-up tasks", "Alert on stuck deals", "Summarize call notes", "Mark won or lost, with a reason"],
+      "inputs": ["Stages", "Calls", "Emails", "Notes"],
+      "outputs": ["Updated stages", "Tasks", "Daily summary"],
+      "tools": ["CRM pipeline", "Calendar"],
+      "example": { "industry": "HVAC", "text": "Quote sent, no reply in 2 days → follow-up task." },
+      "wiki": ["Pipeline", "Handoff", "Trigger"],
+      "useCase": { "industry": "HVAC", "scenario": "Quotes go out but nobody follows up in time.", "before": "Deals sit in 'quote sent' for weeks and quietly die.", "after": "The agent flags every quote with no reply after 2 days and creates the follow-up task.", "benefit": "More quotes turn into jobs, and the owner sees the pipeline in one daily summary." }
+    },
+    {
+      "id": "email", "dept": "operations", "core": true,
+      "name": "Email Marketing Agent", "job": "Keeps leads and clients warm",
+      "skills": ["Write email sequences", "Write newsletters and subject lines", "Send to the right segment", "Track opens, clicks, replies", "Win back cold contacts"],
+      "inputs": ["Segment", "Goal", "Offer"],
+      "outputs": ["Sequences", "Newsletters", "Campaign report"],
+      "tools": ["CRM email", "Mailchimp"],
+      "example": { "industry": "Coaches", "text": "5-email welcome series after a free guide." },
+      "wiki": ["Sequence", "Segment", "Opt-in"],
+      "useCase": { "industry": "Coaches", "scenario": "People download the free guide and never hear from the coach again.", "before": "Leads go cold within a week.", "after": "The agent writes and runs a 5-email welcome series that ends with a booking link.", "benefit": "More discovery calls from leads the coach already paid to get." }
+    },
+    {
+      "id": "funnel", "dept": "operations", "core": true,
+      "name": "Funnel Agent", "job": "Turns visitors into leads",
+      "skills": ["Write page copy", "Build forms and opt-ins", "Set up thank-you pages", "Test every link and form", "Track the conversion rate"],
+      "inputs": ["Offer", "Lead magnet", "Audience"],
+      "outputs": ["Funnel map", "Page copy", "Test checklist"],
+      "tools": ["Systeme.io", "GoHighLevel"],
+      "example": { "industry": "Plumbing", "text": "\"Free water heater check\" page → booking form." },
+      "wiki": ["Funnel", "Lead magnet", "Opt-in", "QA checklist"],
+      "useCase": { "industry": "Plumbing", "scenario": "Ads send people to the homepage, where they leave.", "before": "No clear next step, so few visitors turn into leads.", "after": "The agent builds a one-offer page with a short booking form, and tests every link.", "benefit": "More of the paid clicks turn into booked visits." }
+    },
+    {
+      "id": "workflow", "dept": "operations", "core": true,
+      "name": "Workflow & Automation Agent", "job": "Connects the steps so nothing is manual",
+      "skills": ["Map triggers and actions", "Build automations", "Test before going live", "Watch for errors", "Hand off between agents and people"],
+      "inputs": ["Process description", "Tools in use"],
+      "outputs": ["Workflow map", "Automation", "Test checklist"],
+      "tools": ["CRM workflows", "Make", "Zapier"],
+      "example": { "industry": "HVAC", "text": "Job done → invoice → review request 2 days later." },
+      "wiki": ["Trigger", "Action", "Webhook", "Make scenario", "Zap", "Workflow"],
+      "useCase": { "industry": "HVAC", "scenario": "After each job the office does the same 5 admin steps by hand.", "before": "Invoices and review requests are late or forgotten on busy days.", "after": "Marking a job done starts the invoice, the thank-you text and the review request.", "benefit": "Hours of admin saved each week, and no step is skipped when it's busy." }
+    },
+    {
+      "id": "speed-to-lead", "dept": "operations", "core": false,
+      "name": "Speed-to-Lead Agent", "job": "Answers new leads in seconds",
+      "skills": ["Missed-call text-back", "Instant reply to new forms", "Hand hot leads to the team"],
+      "inputs": ["Missed calls", "New forms"],
+      "outputs": ["Texts sent", "Lead tagged"],
+      "tools": ["CRM SMS", "Phone system"],
+      "example": { "industry": "Plumbing", "text": "Missed call at 9pm → text within a minute." },
+      "wiki": ["Speed to lead", "Missed-call text-back", "Trigger"],
+      "useCase": { "industry": "Plumbing", "scenario": "Calls are missed while the plumber is on a job.", "before": "The caller rings the next plumber on Google.", "after": "The agent texts back right away, asks what's wrong and alerts the team.", "benefit": "Fewer lost jobs from missed calls." }
+    },
+    {
+      "id": "booking", "dept": "operations", "core": false,
+      "name": "Booking & Reminder Agent", "job": "Fills the calendar, cuts no-shows",
+      "skills": ["Confirm bookings", "Send reminders", "Rebook no-shows"],
+      "inputs": ["Calendar", "Bookings"],
+      "outputs": ["Confirmations", "Reminders", "Rebooked calls"],
+      "tools": ["CRM calendar", "Calendly"],
+      "example": { "industry": "Coaches", "text": "Reminder 24 hours and 1 hour before each call." },
+      "wiki": ["Sequence", "Trigger"],
+      "useCase": { "industry": "Coaches", "scenario": "Discovery calls get booked, but people don't show up.", "before": "Empty call slots and manual chasing.", "after": "Confirmations and reminders go out automatically, and no-shows get a rebooking link.", "benefit": "Fewer empty slots and less chasing." }
+    },
+    {
+      "id": "onboarding", "dept": "operations", "core": false,
+      "name": "Client Onboarding Agent", "job": "Starts every client the same way",
+      "skills": ["Send a welcome message", "Collect the intake form", "Share a first-steps checklist"],
+      "inputs": ["New client", "Offer bought"],
+      "outputs": ["Welcome pack", "Intake answers", "Tasks"],
+      "tools": ["CRM", "Forms", "Email"],
+      "example": { "industry": "Coaches", "text": "Payment → welcome email → intake form → kickoff call link." },
+      "wiki": ["Workflow", "SOP"],
+      "useCase": { "industry": "Coaches", "scenario": "Each new client gets a slightly different start.", "before": "Missing intake info and a slow first week.", "after": "Payment triggers the same welcome, intake form and kickoff booking every time.", "benefit": "A professional start for every client, with no forgotten steps." }
+    },
+    {
+      "id": "reporting", "dept": "operations", "core": false,
+      "name": "CRM Reporting Agent", "job": "Shows how the CRM is doing",
+      "skills": ["Weekly pipeline numbers", "Data health check", "Lead source report"],
+      "inputs": ["CRM data"],
+      "outputs": ["Weekly report"],
+      "tools": ["CRM reports", "Google Sheets"],
+      "example": { "industry": "HVAC", "text": "Leads by source, quotes sent, jobs won, this week vs last." },
+      "wiki": ["KPI", "Pipeline"],
+      "useCase": { "industry": "HVAC", "scenario": "The owner doesn't know which source brings the jobs that pay.", "before": "Decisions are based on gut feeling.", "after": "A weekly report shows leads, quotes and wins by source.", "benefit": "Budget goes to the sources that bring paying jobs." }
+    }
+  ]
+}

@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Cabinet of Skills · AI Library</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="library/library.css">
+</head>
+<body class="locked">
+
+<div class="lib-page">
+  <nav class="lib-nav" aria-label="Main">
+    <a href="index.html" class="lib-brand">AI Library</a>
+    <button class="lib-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+    <div class="lib-links">
+      <a href="wiki.html">Wiki</a>
+      <a href="cabinet.html" aria-current="page">Cabinet of Skills</a>
+      <a href="use-cases.html">Use Cases</a>
+      <a href="index.html">Website</a>
+    </div>
+  </nav>
+
+  <header class="lib-hero">
+    <div class="lib-hero-in">
+      <p class="lib-eyebrow">AI Library · Private</p>
+      <h1>Cabinet of <em>Skills</em></h1>
+      <p>Every agent I can build, by department: what it does, what it needs, what it gives back, and the tools it uses. Hover a wiki tag to see its definition.</p>
+      <div class="lib-stats" id="stats"></div>
+    </div>
+  </header>
+
+  <div class="lib-toolbar">
+    <div class="lib-toolbar-in">
+      <label class="lib-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search skills, tools, outputs…" aria-label="Search agents">
+      </label>
+      <div class="lib-chips" id="dept" role="group" aria-label="Department"></div>
+      <div class="lib-chips" id="ind" role="group" aria-label="Industry"></div>
+      <span class="lib-count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main class="lib-main" id="main">
+    <p class="lib-empty">Loading agents…</p>
+  </main>
+
+  <footer class="lib-foot">
+    <div class="lib-foot-in">
+      <span>AI Library · Cabinet of Skills (private)</span>
+      <span><a href="wiki.html">Wiki</a> · <a href="use-cases.html">Use Cases</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="library/library.js"></script>
+<script>
+(function () {
+  var L = window.AILib;
+  L.initNav();
+  L.initTips();
+
+  var main = document.getElementById('main');
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var data, wikiIdx, getDept, getInd;
+
+  function list(items) {
+    return L.el('ul', null, items.map(function (s) { return L.el('li', { text: s }); }));
+  }
+
+  function cardText(a) {
+    return [
+      a.name + ' (' + (a.dept === 'marketing' ? 'Marketing' : 'Operations') + ')',
+      a.job, '',
+      'Skills:', a.skills.map(function (s) { return '- ' + s; }).join('\n'), '',
+      'In: ' + a.inputs.join(', '),
+      'Out: ' + a.outputs.join(', '),
+      'Tools: ' + a.tools.join(', '),
+      'Example (' + a.example.industry + '): ' + a.example.text
+    ].join('\n');
+  }
+
+  function card(a) {
+    var copyNote = L.el('span', { class: 'copied', 'aria-live': 'polite' });
+    var copyBtn = L.el('button', { type: 'button', class: 'btn', text: 'Copy card' });
+    copyBtn.addEventListener('click', function () {
+      var text = cardText(a);
+      var done = function () { copyNote.textContent = 'Copied'; setTimeout(function () { copyNote.textContent = ''; }, 1800); };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function () { copyNote.textContent = 'Copy blocked by the browser'; });
+      } else { copyNote.textContent = 'Copy is not available here'; }
+    });
+
+    return L.el('article', { class: 'agent' + (a.core ? '' : ' suggested'), id: a.id, 'data-dept': a.dept }, [
+      L.el('div', { class: 'agent-head' }, [
+        L.el('div', { class: 'badges' }, [
+          L.el('span', { class: 'badge ' + (a.dept === 'marketing' ? 'mkt' : 'ops'), text: a.dept === 'marketing' ? 'Marketing' : 'Operations' }),
+          a.core ? null : L.el('span', { class: 'badge sug', text: 'Suggested' })
+        ]),
+        L.el('h3', { text: a.name }),
+        L.el('p', { class: 'agent-job', text: a.job })
+      ]),
+      L.el('div', null, [L.el('h4', { text: 'Skills' }), list(a.skills)]),
+      L.el('div', { class: 'io' }, [
+        L.el('div', null, [L.el('h4', { text: 'In' }), L.el('p', { text: a.inputs.join(', ') })]),
+        L.el('span', { class: 'arrow', 'aria-hidden': 'true', text: '→' }),
+        L.el('div', null, [L.el('h4', { text: 'Out' }), L.el('p', { text: a.outputs.join(', ') })])
+      ]),
+      L.el('div', null, [L.el('h4', { text: 'Tools' }), L.el('div', { class: 'tools' }, a.tools.map(function (t) { return L.el('span', { text: t }); }))]),
+      L.el('p', { class: 'agent-ex' }, [L.el('b', { text: 'Example (' + a.example.industry + '): ' }), a.example.text]),
+      a.wiki && a.wiki.length ? L.el('div', null, [L.el('h4', { text: 'Wiki terms' }), L.wikiTags(a.wiki, wikiIdx)]) : null,
+      L.el('div', { class: 'agent-actions' }, [
+        L.el('a', { class: 'btn primary', href: 'use-cases.html#uc-' + a.id, text: 'See use case →' }),
+        copyBtn, copyNote
+      ])
+    ]);
+  }
+
+  function variantCard(v) {
+    return L.el('article', { class: 'variant', id: 'variant-' + L.slug(v.name) }, [
+      L.el('div', { class: 'badges' }, [L.el('span', { class: 'badge ind', text: 'Industry version · ' + v.industry })]),
+      L.el('h3', { text: v.name }),
+      L.el('div', { class: 'variant-cols' }, [
+        L.el('div', null, [L.el('p', { class: 'lib-sub', text: 'Searches for' }), L.el('ul', null, v.searches.map(function (s) { return L.el('li', { text: s }); }))]),
+        L.el('div', null, [L.el('p', { class: 'lib-sub', text: 'Checks' }), L.el('ul', null, v.checks.map(function (s) { return L.el('li', { text: s }); }))])
+      ]),
+      L.el('p', { class: 'out', text: 'Output: ' + v.output })
+    ]);
+  }
+
+  function matches(a, term, ind) {
+    if (ind !== 'all') {
+      var inds = [a.example.industry, a.useCase && a.useCase.industry, a.variant && a.variant.industry];
+      if (inds.indexOf(ind) === -1) return false;
+    }
+    if (!term) return true;
+    var hay = [a.name, a.job, a.skills.join(' '), a.inputs.join(' '), a.outputs.join(' '), a.tools.join(' '), a.example.text,
+      a.variant ? a.variant.searches.concat(a.variant.checks).join(' ') : ''].join(' ');
+    return L.norm(hay).indexOf(term) !== -1;
+  }
+
+  function render() {
+    var term = L.norm(q.value.trim()), dept = getDept(), ind = getInd();
+    main.textContent = '';
+    var shown = 0;
+    data.departments.forEach(function (d) {
+      if (dept !== 'all' && dept !== d.id) return;
+      var agents = data.agents.filter(function (a) { return a.dept === d.id && matches(a, term, ind); });
+      if (!agents.length) return;
+      shown += agents.length;
+      var section = L.el('section', { class: 'lib-section', id: 'd-' + d.id }, [
+        L.el('div', { class: 'lib-section-head' }, [L.el('h2', { text: d.name }), L.el('p', { text: d.tagline })])
+      ]);
+      [true, false].forEach(function (core) {
+        var group = agents.filter(function (a) { return a.core === core; });
+        if (!group.length) return;
+        if (!core) section.appendChild(L.el('p', { class: 'lib-sub', text: 'Suggested extras' }));
+        var grid = L.el('div', { class: 'lib-grid' });
+        group.forEach(function (a) {
+          grid.appendChild(card(a));
+          if (a.variant) grid.appendChild(variantCard(a.variant));
+        });
+        section.appendChild(grid);
+      });
+      main.appendChild(section);
+    });
+    count.textContent = shown + ' of ' + data.agents.length + ' agents';
+    if (!shown) main.appendChild(L.el('p', { class: 'lib-empty', text: 'No agent matches. Clear the search or pick "All".' }));
+  }
+
+  L.gate().then(function () {
+    return Promise.all([L.load('library/data/agents.json'), L.load('library/data/wiki.json')]);
+  }).then(function (res) {
+    data = res[0];
+    wikiIdx = L.wikiIndex(res[1]);
+    var core = data.agents.filter(function (a) { return a.core; }).length;
+    document.getElementById('stats').append(
+      L.el('span', null, [L.el('b', { text: String(data.agents.length) }), ' agents']),
+      L.el('span', null, [L.el('b', { text: String(core) }), ' core · ', L.el('b', { text: String(data.agents.length - core) }), ' suggested']),
+      L.el('span', null, [L.el('b', { text: String(data.departments.length) }), ' departments'])
+    );
+    getDept = L.chips(document.getElementById('dept'),
+      [{ value: 'all', label: 'All departments' }].concat(data.departments.map(function (d) { return { value: d.id, label: d.name }; })), render);
+    getInd = L.chips(document.getElementById('ind'),
+      [{ value: 'all', label: 'All industries' }].concat(data.industries.filter(function (i) { return i !== 'Other service'; }).map(function (i) { return { value: i, label: i }; })), render);
+    q.addEventListener('input', render);
+    render();
+    L.scrollToHash();
+  }).catch(function () {
+    main.textContent = '';
+    main.appendChild(L.el('p', { class: 'lib-empty', text: 'The agents could not load. Refresh the page to try again.' }));
+  });
+})();
+</script>
+</body>
+</html>

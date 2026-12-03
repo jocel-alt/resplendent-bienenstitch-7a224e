@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<title>AI Wiki · Jocel Cubeta</title>
+<meta name="description" content="Plain-English definitions of the AI, Claude, agent, automation, marketing and CRM terms small businesses run into.">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="library/library.css">
+</head>
+<body>
+
+<nav class="lib-nav" aria-label="Main">
+  <a href="index.html" class="lib-brand">Jocel Cubeta · AI QA</a>
+  <button class="lib-menu-btn" type="button" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>
+  <div class="lib-links">
+    <a href="index.html">Home</a>
+    <a href="index.html#services">Services</a>
+    <a href="wiki.html" aria-current="page">AI Wiki</a>
+    <a href="index.html#contact" class="lib-cta">Get Started</a>
+  </div>
+</nav>
+
+<div class="lib-page">
+  <header class="lib-hero">
+    <div class="lib-hero-in">
+      <p class="lib-eyebrow">AI Library · Wiki</p>
+      <h1>AI words, in <em>plain English</em></h1>
+      <p>The terms you hear when people talk about AI agents, Claude, automation, marketing and CRMs. Each one has a short definition and a real small-business example.</p>
+      <div class="lib-stats" id="stats"></div>
+    </div>
+  </header>
+
+  <div class="lib-toolbar">
+    <div class="lib-toolbar-in">
+      <label class="lib-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input type="search" id="q" placeholder="Search a term, e.g. webhook" aria-label="Search terms">
+      </label>
+      <div class="lib-chips" id="groups" role="group" aria-label="Filter by group"></div>
+      <span class="lib-count" id="count" aria-live="polite"></span>
+    </div>
+  </div>
+
+  <main class="lib-main" id="main">
+    <p class="lib-empty">Loading terms…</p>
+  </main>
+
+  <section class="lib-cta-band">
+    <div class="lib-cta-band-in">
+      <div>
+        <h2>Thinking about an AI agent for your business?</h2>
+        <p>I test and set up AI agents for service businesses, so they work before your customers use them.</p>
+      </div>
+      <a class="btn primary" href="index.html#contact">Book a call</a>
+    </div>
+  </section>
+
+  <footer class="lib-foot">
+    <div class="lib-foot-in">
+      <span>Jocel Cubeta · AI Agent Testing &amp; QA Services</span>
+      <span><a href="index.html">Home</a> · <a href="wiki.html">AI Wiki</a></span>
+    </div>
+  </footer>
+</div>
+
+<script src="library/library.js"></script>
+<script>
+(function () {
+  var L = window.AILib;
+  L.initNav();
+  var main = document.getElementById('main');
+  var q = document.getElementById('q');
+  var count = document.getElementById('count');
+  var wiki, getGroup;
+
+  function render() {
+    var term = L.norm(q.value.trim());
+    var g = getGroup();
+    main.textContent = '';
+    var shown = 0;
+    wiki.groups.forEach(function (grp) {
+      if (g !== 'all' && g !== grp.id) return;
+      var items = wiki.terms.filter(function (t) {
+        if (t.group !== grp.id) return false;
+        if (!term) return true;
+        return L.norm(t.term + ' ' + t.def + ' ' + t.example).indexOf(term) !== -1;
+      }).sort(function (a, b) { return a.term.localeCompare(b.term); });
+      if (!items.length) return;
+      shown += items.length;
+      var grid = L.el('div', { class: 'lib-grid' });
+      items.forEach(function (t) {
+        var rel = L.el('div', { class: 'rel' });
+        (t.related || []).forEach(function (r) {
+          rel.appendChild(L.el('a', { href: '#t-' + L.slug(r), text: r }));
+        });
+        grid.appendChild(L.el('article', { class: 'term', id: 't-' + L.slug(t.term), 'data-group': t.group }, [
+          L.el('h3', { text: t.term }),
+          L.el('p', { class: 'def', text: t.def }),
+          L.el('p', { class: 'ex' }, [L.el('b', { text: 'Example: ' }), t.example]),
+          t.related && t.related.length ? rel : null
+        ]));
+      });
+      main.appendChild(L.el('section', { class: 'lib-section', id: 'g-' + grp.id }, [
+        L.el('div', { class: 'lib-section-head' }, [
+          L.el('h2', { text: grp.name }),
+          L.el('p', { text: items.length + (items.length === 1 ? ' term' : ' terms') })
+        ]),
+        grid
+      ]));
+    });
+    count.textContent = shown + ' of ' + wiki.terms.length + ' terms';
+    if (!shown) main.appendChild(L.el('p', { class: 'lib-empty', text: 'No term matches "' + q.value.trim() + '". Try a shorter word.' }));
+  }
+
+  L.load('library/data/wiki.json').then(function (data) {
+    wiki = data;
+    document.getElementById('stats').append(
+      L.el('span', null, [L.el('b', { text: String(wiki.terms.length) }), ' terms']),
+      L.el('span', null, [L.el('b', { text: String(wiki.groups.length) }), ' groups'])
+    );
+    getGroup = L.chips(document.getElementById('groups'),
+      [{ value: 'all', label: 'All' }].concat(wiki.groups.map(function (g) { return { value: g.id, label: g.name }; })),
+      render);
+    q.addEventListener('input', render);
+    // A link to a term that is filtered out: reset filters and show it
+    window.addEventListener('hashchange', function () {
+      if (!document.getElementById(location.hash.slice(1))) { q.value = ''; document.querySelector('#groups .chip').click(); }
+      L.scrollToHash();
+    });
+    render();
+    L.scrollToHash();
+  }).catch(function () {
+    main.textContent = '';
+    main.appendChild(L.el('p', { class: 'lib-empty', text: 'The terms could not load. Refresh the page to try again.' }));
+  });
+})();
+</script>
+</body>
+</html>
